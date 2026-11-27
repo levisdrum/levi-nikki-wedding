@@ -4,6 +4,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-sunflower.svg">
   <title>Site de Casamento — Levi & Nikki</title>
   
   <!-- Basecoat CSS -->
@@ -983,6 +984,12 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 0.75rem;
+    }
+
+    @media (min-width: 769px) {
+      .timeline-media--offset {
+        margin-inline-start: 5%;
+      }
     }
 
     .timeline-media--collection .timeline-polaroid {
@@ -2068,14 +2075,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     html.is-language-changing .language-transition-target { opacity:0; transform:translateY(5px); filter:blur(2px); }
     html[lang="en-GB"] .welcome-title { font-size:clamp(1.55rem,2.85vw,2.55rem); letter-spacing:.035em; }
 
-    /* Hospedagem: reserva o espaço sem anunciar opções ainda não verificadas */
-    .stay-section { padding:clamp(4rem,7vw,5rem) 1.5rem; background:#A2B6D1; color:#fff; text-align:center; }
-    .stay-inner { width:min(100%,900px); margin:0 auto; }
-    .stay-panel { margin:2.25rem auto 0; padding:clamp(2rem,5vw,3.25rem); border-top:1px solid rgba(255,255,255,.52); border-bottom:1px solid rgba(255,255,255,.52); }
-    .stay-kicker { display:inline-block; margin-bottom:1rem; padding:.38rem .9rem; border:1px solid rgba(255,255,255,.56); border-radius:999px; font:700 .76rem/1 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; }
-    .stay-panel h3 { margin:0 0 .85rem; color:#fff; font-size:clamp(1.45rem,3vw,2rem); }
-    .stay-panel p { max-width:650px; margin:0 auto; font:500 clamp(1rem,1.35vw,1.1rem)/1.75 var(--font-sans); color:#fff; }
-
     @media (max-width:850px) {
       .nav-container { gap:.45rem; }
       .nav-monogram { margin-right:auto; }
@@ -2151,7 +2150,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
           <li><a href="#presentes">Presentes</a></li>
           <li><a href="#ograndedia">O Grande Dia</a></li>
           <li><a href="#espaco">O Espaço</a></li>
-          <li><a href="#hospedagem">Hospedagem</a></li>
         </ul>
       </nav>
       <div class="language-switch" role="group" aria-label="Selecionar idioma">
@@ -2229,12 +2227,11 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     <p class="section-subtitle">Os passos que o amor traçou através dos oceanos até nos unir para sempre</p>
 
     <div class="timeline">
-      <!-- Marco 1: 2023 - a história começa com os pais de Nikki no Brasil -->
       <div class="timeline-item">
         <div class="timeline-node"></div>
         <div class="timeline-content">
-          <span class="timeline-badge">2023</span>
-          <p class="timeline-text">Levi recebe os pais de Nikki em sua casa no Brasil.</p>
+          <span class="timeline-badge">Outubro de 2022 · São Paulo</span>
+          <p class="timeline-text">Levi recebe os pais de Nikki em casa durante a conferência Four12.</p>
         </div>
         <div class="timeline-media">
           <div class="polaroid timeline-polaroid rot-left-1">
@@ -2246,12 +2243,11 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         </div>
       </div>
 
-      <!-- Marco 2: 2024 - primeira viagem à Ilha de Man -->
       <div class="timeline-item">
         <div class="timeline-node" style="border-color: var(--color-blue); box-shadow: 0 0 0 4px rgba(112, 153, 189, 0.3);"></div>
         <div class="timeline-content" style="border-color: var(--color-blue);">
-          <span class="timeline-badge badge-blue">2024 · Ilha de Man</span>
-          <p class="timeline-text">Levi viaja para a Ilha de Man e conhece Nikki durante a conferência.</p>
+          <span class="timeline-badge badge-blue">Julho de 2024 · Ilha de Man</span>
+          <p class="timeline-text">Levi e Nikki se conhecem na conferência Four12 e continuam em contato depois que ele volta ao Brasil.</p>
         </div>
         <div class="timeline-media">
           <div class="polaroid timeline-polaroid rot-right-1">
@@ -2263,14 +2259,13 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         </div>
       </div>
 
-      <!-- Marco 3: Julho de 2025 - sem foto atribuída -->
       <div class="timeline-item">
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge badge-yellow">Julho de 2025</span>
-          <p class="timeline-text">Em um novo encontro na Ilha de Man, dez dias juntos aproximam os dois e revelam que havia algo a mais entre eles.</p>
+          <p class="timeline-text">De volta à Ilha de Man, eles passam duas semanas entre a conferência, passeios e encontros com amigos. A amizade começa a virar algo a mais.</p>
         </div>
-        <div class="timeline-media timeline-media--collection">
+        <div class="timeline-media timeline-media--collection timeline-media--offset">
           <div class="polaroid timeline-polaroid rot-left-2">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-item-03-a.jpg" alt="Levi e Nikki reunidos com amigos durante a conferência" class="polaroid-img-real" loading="lazy">
@@ -2286,14 +2281,21 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         </div>
       </div>
 
-      <!-- Marco 4: Dezembro de 2025 - sem foto atribuída -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <span class="timeline-badge">Julho a outubro de 2025</span>
+          <p class="timeline-text">Na despedida no aeroporto, eles decidem continuar em contato. As conversas diárias à distância levam a uma nova viagem em dezembro.</p>
+        </div>
+      </div>
+
       <div class="timeline-item">
         <div class="timeline-node" style="border-color: var(--color-rose); box-shadow: 0 0 0 4px rgba(231, 166, 163, 0.35);"></div>
         <div class="timeline-content" style="border-color: var(--color-rose);">
-          <span class="timeline-badge">Dezembro de 2025</span>
-          <p class="timeline-text">Após despedida no aeroporto e conversas à distância, Levi volta à Ilha de Man; um mês juntos confirma o sentimento e vem o pedido de namoro.</p>
+          <span class="timeline-badge">24 de dezembro de 2025</span>
+          <p class="timeline-text">Levi passa dezembro na Ilha de Man e pede Nikki em namoro na véspera de Natal.</p>
         </div>
-        <div class="timeline-media timeline-media--collection">
+        <div class="timeline-media timeline-media--collection timeline-media--offset">
           <div class="polaroid timeline-polaroid rot-right-2">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-item-04-a.jpg" alt="Levi e Nikki juntos em uma fotografia instantânea" class="polaroid-img-real" loading="lazy">
@@ -2309,14 +2311,58 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         </div>
       </div>
 
-      <!-- Marco 5: Agosto de 2026 - pedido de casamento -->
       <div class="timeline-item">
         <div class="timeline-node"></div>
         <div class="timeline-content">
-          <span class="timeline-badge badge-yellow">Agosto de 2026</span>
-          <p class="timeline-text">Nikki vem ao Brasil e Levi faz o pedido de casamento.</p>
+          <span class="timeline-badge">Abril de 2026 · São Paulo</span>
+          <p class="timeline-text">Nikki visita São Paulo, conhece a família de Levi e os dois começam a conversar sobre um futuro juntos.</p>
         </div>
-        <div class="timeline-media timeline-media--collection">
+        <div class="timeline-media">
+          <div class="polaroid timeline-polaroid rot-left-1">
+            <div class="polaroid-img-wrapper">
+              <img src="assets/timeline-2026-abril.jpg" alt="Levi e Nikki juntos ao pôr do sol" class="polaroid-img-real" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <span class="timeline-badge">Agosto de 2026 · São Paulo</span>
+          <p class="timeline-text">Nikki volta a São Paulo e os dois aproveitam parte das férias juntos no Brasil.</p>
+        </div>
+        <div class="timeline-media">
+          <div class="polaroid timeline-polaroid rot-left-1">
+            <div class="polaroid-img-wrapper">
+              <img src="assets/timeline-2026-agosto.jpg" alt="Levi e Nikki juntos no Brasil" class="polaroid-img-real" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <span class="timeline-badge">17 de agosto de 2026 · Inglaterra</span>
+          <p class="timeline-text">Eles viajam à Inglaterra para visitar o irmão de Nikki e a esposa dele e celebrar o aniversário de Levi.</p>
+        </div>
+        <div class="timeline-media">
+          <div class="polaroid timeline-polaroid rot-left-1">
+            <div class="polaroid-img-wrapper">
+              <img src="assets/timeline-2026-inglaterra.jpg" alt="Levi e Nikki à mesa com Adam e Julie" class="polaroid-img-real" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <span class="timeline-badge badge-yellow">21 a 30 de agosto de 2026 · Ilha de Man</span>
+          <p class="timeline-text">Em Peel, na Ilha de Man, Levi pede Nikki em casamento. Ela diz sim!</p>
+        </div>
+        <div class="timeline-media timeline-media--collection timeline-media--offset">
           <div class="polaroid timeline-polaroid rot-left-1">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-engagement.jpg" alt="Levi e Nikki celebrando o pedido de casamento" class="polaroid-img-real" loading="lazy">
@@ -2328,6 +2374,21 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
               <img src="assets/timeline-boat.jpg" alt="Levi e Nikki juntos em um passeio de barco" class="polaroid-img-real" loading="lazy">
             </div>
             <div class="polaroid-caption">Noivos!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <span class="timeline-badge">Novembro de 2026 · Ilha de Man</span>
+          <p class="timeline-text">Levi e Nikki se casam no civil na ilha onde se conheceram.</p>
+        </div>
+        <div class="timeline-media">
+          <div class="polaroid timeline-polaroid rot-left-1">
+            <div class="polaroid-img-wrapper">
+              <img src="assets/timeline-2026-civil.jpg" alt="Levi e Nikki no casamento civil" class="polaroid-img-real" loading="lazy">
+            </div>
           </div>
         </div>
       </div>
@@ -2577,21 +2638,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     </div>
   </section>
 
-  <!-- 9. DICAS DE HOSPEDAGEM -->
-  <section id="hospedagem" class="stay-section">
-    <div class="stay-inner">
-      <div class="sunflower-divider" aria-hidden="true"></div>
-      <h2 class="section-title">Dicas de Hospedagem</h2>
-      <p class="section-subtitle">Para quem vem de longe celebrar esse dia com a gente</p>
-
-      <div class="stay-panel">
-        <span class="stay-kicker">Em breve</span>
-        <h3>Estamos preparando as melhores opções para vocês</h3>
-        <p>Vamos reunir aqui sugestões de hospedagem próximas ao espaço, com informações de localização e deslocamento para facilitar a organização da viagem.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- 10. ENCERRAMENTO (FOOTER) -->
   <footer class="wedding-footer">
     <div class="footer-content">
@@ -2633,7 +2679,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         'Presentes': 'Gifts',
         'O Grande Dia': 'The Big Day',
         'O Espaço': 'The Venue',
-        'Hospedagem': 'Accommodation',
         'Sejam bem-vindos': 'Welcome',
         'ao nosso site!': 'to our wedding website!',
         'A melhor forma de compartilhar esse momento com vocês é vivendo juntos esse sonho!': 'The best way to share this moment with you is to live this dream together!',
@@ -2643,23 +2688,34 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         'Horas': 'Hours',
         'Minutos': 'Minutes',
         'Segundos': 'Seconds',
+        "Outubro de 2022 · São Paulo": "October 2022 · São Paulo",
+        "Levi recebe os pais de Nikki em casa durante a conferência Four12.": "Levi hosts Nikki’s parents during the Four12 conference.",
+        "Julho de 2024 · Ilha de Man": "July 2024 · Isle of Man",
+        "Levi e Nikki se conhecem na conferência Four12 e continuam em contato depois que ele volta ao Brasil.": "Levi and Nikki meet at the Four12 conference and stay in touch after he returns to Brazil.",
+        "Julho de 2025": "July 2025",
+        "De volta à Ilha de Man, eles passam duas semanas entre a conferência, passeios e encontros com amigos. A amizade começa a virar algo a mais.": "Back on the Isle of Man, they spend two weeks at the conference, exploring the island and seeing friends. Their friendship starts to become something more.",
+        "Julho a outubro de 2025": "July to October 2025",
+        "Na despedida no aeroporto, eles decidem continuar em contato. As conversas diárias à distância levam a uma nova viagem em dezembro.": "At the airport, they decide to keep in touch. Daily conversations from afar lead to another visit in December.",
+        "24 de dezembro de 2025": "24 December 2025",
+        "Levi passa dezembro na Ilha de Man e pede Nikki em namoro na véspera de Natal.": "Levi spends December on the Isle of Man and asks Nikki to be his girlfriend on Christmas Eve.",
+        "Abril de 2026 · São Paulo": "April 2026 · São Paulo",
+        "Nikki visita São Paulo, conhece a família de Levi e os dois começam a conversar sobre um futuro juntos.": "Nikki visits São Paulo, meets Levi’s family and they begin talking about a future together.",
+        "Agosto de 2026 · São Paulo": "August 2026 · São Paulo",
+        "Nikki volta a São Paulo e os dois aproveitam parte das férias juntos no Brasil.": "Nikki returns to São Paulo and they spend part of the school holidays together in Brazil.",
+        "17 de agosto de 2026 · Inglaterra": "17 August 2026 · England",
+        "Eles viajam à Inglaterra para visitar o irmão de Nikki e a esposa dele e celebrar o aniversário de Levi.": "They travel to England to visit Nikki’s brother and his wife and celebrate Levi’s birthday.",
+        "21 a 30 de agosto de 2026 · Ilha de Man": "21 to 30 August 2026 · Isle of Man",
+        "Em Peel, na Ilha de Man, Levi pede Nikki em casamento. Ela diz sim!": "In Peel on the Isle of Man, Levi asks Nikki to marry him. She says yes!",
+        "Novembro de 2026 · Ilha de Man": "November 2026 · Isle of Man",
+        "Levi e Nikki se casam no civil na ilha onde se conheceram.": "Levi and Nikki have their civil wedding on the island where they first met.",
         'Nossa História': 'Our Story',
         'Os passos que o amor traçou através dos oceanos até nos unir para sempre': 'The journey love traced across the oceans to bring us together forever',
-        'Levi recebe os pais de Nikki em sua casa no Brasil.': "Levi welcomes Nikki’s parents into his home in Brazil.",
         'O começo de tudo': 'Where it all began',
-        '2024 · Ilha de Man': '2024 · Isle of Man',
-        'Levi viaja para a Ilha de Man e conhece Nikki durante a conferência.': 'Levi travels to the Isle of Man and meets Nikki during the conference.',
         'Nosso primeiro encontro': 'Our first meeting',
-        'Julho de 2025': 'July 2025',
-        'Em um novo encontro na Ilha de Man, dez dias juntos aproximam os dois e revelam que havia algo a mais entre eles.': 'When they meet again on the Isle of Man, ten days together bring them closer and reveal that there is something more between them.',
         'De volta à conferência': 'Back at the conference',
         'Algo a mais no ar': 'Something more in the air',
-        'Dezembro de 2025': 'December 2025',
-        'Após despedida no aeroporto e conversas à distância, Levi volta à Ilha de Man; um mês juntos confirma o sentimento e vem o pedido de namoro.': 'After saying goodbye at the airport and talking from afar, Levi returns to the Isle of Man. A month together confirms their feelings, and he asks Nikki to be his girlfriend.',
         'Certeza no coração': 'Certainty in our hearts',
         'Nosso dezembro': 'Our December',
-        'Agosto de 2026': 'August 2026',
-        'Nikki vem ao Brasil e Levi faz o pedido de casamento.': 'Nikki comes to Brazil and Levi asks her to marry him.',
         'O grande pedido': 'The proposal',
         'Noivos!': 'Engaged!',
         '"Criamos este site para reunir todas as informações importantes sobre o nosso dia, especialmente para quem estará viajando de longe."': '“We created this website to gather all the important information about our day, especially for those travelling from afar.”',
@@ -2693,17 +2749,16 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         'Romanos 1:20': 'Romans 1:20',
         'É nesse lugar, cercados pela criação de Deus e pelas pessoas que amamos, que queremos agradecer pela nossa história, fazer nossos votos e começar nossa vida a dois. 🤍': 'In this place, surrounded by God’s creation and the people we love, we want to give thanks for our story, exchange our vows and begin our life together. 🤍',
         'Abrir no Google Maps': 'Open in Google Maps',
-        'Dicas de Hospedagem': 'Accommodation Tips',
-        'Para quem vem de longe celebrar esse dia com a gente': 'For everyone travelling from afar to celebrate with us',
-        'Em breve': 'Coming soon',
-        'Estamos preparando as melhores opções para vocês': 'We are preparing the best options for you',
-        'Vamos reunir aqui sugestões de hospedagem próximas ao espaço, com informações de localização e deslocamento para facilitar a organização da viagem.': 'We will share accommodation suggestions near the venue, along with location and transport information to make planning your trip easier.',
         '"Estamos contando os dias para celebrar, comer, beber, dançar, cantar e criar memórias incríveis ao lado de vocês."': '“We are counting down the days until we can celebrate, eat, drink, dance, sing and create wonderful memories with you.”',
         'Copiado com sucesso!': 'Copied successfully!',
         '10 conto': '10 pounds'
       }));
 
       const englishAttributes = new Map(Object.entries({
+        'Levi e Nikki no casamento civil': 'Levi and Nikki at their civil wedding',
+        'Levi e Nikki à mesa com Adam e Julie': 'Levi and Nikki at the table with Adam and Julie',
+        'Levi e Nikki juntos no Brasil': 'Levi and Nikki together in Brazil',
+        'Levi e Nikki juntos ao pôr do sol': 'Levi and Nikki together at sunset',
         'Navegação Principal': 'Main navigation',
         'Abrir Menu de Navegação': 'Open navigation menu',
         'Fechar Menu de Navegação': 'Close navigation menu',
