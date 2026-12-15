@@ -2157,17 +2157,38 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       font:800 .82rem/1.15 var(--font-sans);
       white-space:nowrap;
     }
-    @media (max-width:700px) {
-      .gift-person { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .gift-portrait--nikki { order:0; }
-      .gift-portrait .gift-character { max-width:120px; }
-      .gift-person .gift-card {
-        grid-column:1 / -1;
-        grid-row:2;
-        max-width:350px;
-      }
-    }
     .gift-speech::after { content:""; position:absolute; left:28px; bottom:-13px; width:18px; height:18px; background:#fff; border-right:2px solid #34465f; border-bottom:2px solid #34465f; transform:rotate(45deg) skew(8deg,8deg); }
+
+    /* No celular, só a chave e o botão ficam entre os noivos. */
+    @media (max-width:700px) {
+      .gifts-section { padding-bottom:3rem; }
+      .gift-person {
+        grid-template-columns:1fr clamp(9.75rem,46vw,17rem) 1fr;
+        grid-template-areas:
+          "header header header"
+          "intro  intro  intro"
+          "levi   pix    nikki"
+          "note   note   note";
+        gap:0 2px;
+      }
+      .gift-portrait { grid-area:levi; width:100%; gap:1rem; }
+      .gift-portrait--nikki { grid-area:nikki; }
+      .gift-portrait .gift-character { max-width:160px; }
+      .gift-speech { max-width:100%; padding:.38rem .4rem; white-space:normal; text-align:center; font-size:clamp(.68rem,3vw,.82rem); }
+      .gift-speech::after { left:40%; width:12px; height:12px; bottom:-9px; }
+      .gift-person .gift-card { display:contents; }
+      .gift-card .gift-header { grid-area:header; gap:.55rem; margin-bottom:.4rem; padding:0; border:0; }
+      .gift-card .gift-title, .gift-header span[style], .gift-card > p[style] { color:#fff !important; }
+      .gift-card > p { text-align:center; text-wrap:balance; }
+      .gift-card > p:first-of-type { grid-area:intro; margin-bottom:1.25rem !important; }
+      .gift-card > p:last-child { grid-area:note; margin:1rem 0 0 !important; }
+      .gift-card .pix-box {
+        grid-area:pix; align-self:center; width:100%; flex-direction:column; gap:.75rem;
+        margin:0; padding:1rem .55rem; background:#fff; text-align:center;
+      }
+      .gift-card .pix-key { white-space:nowrap; font-size:1rem; letter-spacing:.03em; }
+      .gift-card .btn-copy { justify-content:center; width:100%; min-height:44px; padding:.6rem .25rem; }
+    }
 
     /* O Grande Dia: mesmo tratamento visual nos dois horários */
     .schedule-card,
@@ -2244,15 +2265,10 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .welcome-content { margin:0; }
       .welcome-title { font-size:clamp(1.5rem,6.6vw,1.8rem); }
       html[lang="en-GB"] .welcome-title { font-size:clamp(1.32rem,5.7vw,1.65rem); letter-spacing:.025em; }
-      .gifts-section { padding-left:.75rem; padding-right:.75rem; padding-bottom:3rem; }
+      .gifts-section { padding-inline:.75rem; }
       .gifts-grid { gap:2.25rem; }
-      .gift-card { width:280px; height:auto; min-height:0; padding:.7rem .8rem 1rem; }
       .gift-card p, .gift-card li { font-size:.84rem !important; line-height:1.45 !important; }
-      .gift-card > p { margin-bottom:.55rem !important; }
-      .gift-card .gift-header { margin-bottom:.6rem; padding-bottom:.55rem; }
       .gift-card .gift-title { font-size:1.08rem; line-height:1.12; }
-      .gift-card .pix-box { margin-top:.35rem; padding:.65rem; }
-      .gift-card .pix-key { font-size:.88rem; letter-spacing:.03em; white-space:nowrap; }
       .gift-card .bank-info-list { gap:.35rem; margin-bottom:.55rem; }
       .gift-card .bank-info-item { padding:.48rem .55rem; }
       .gift-card .note-disclaimer { margin-top:.45rem; font-size:.76rem; line-height:1.35; }
