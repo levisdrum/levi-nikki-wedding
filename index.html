@@ -241,14 +241,15 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      transition: color 0.2s ease;
+      transition: opacity 0.2s ease;
       padding: 0.25rem 0.2rem;
       position: relative;
     }
 
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--color-blue-dark);
+    @media (hover: hover) {
+      .nav-links a:hover {
+        opacity: 0.94;
+      }
     }
 
     .nav-links a::after {
@@ -262,7 +263,8 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       transition: width 0.25s ease;
     }
 
-    .nav-links a:hover::after {
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
       width: 100%;
     }
 
@@ -276,7 +278,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       color: var(--text);
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 1079px) {
       .nav-toggle-btn {
         display: block;
       }
@@ -1058,10 +1060,9 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
 
     /* 5. GALERIA DE FOTOS (Fundo neutro com toque sutil azul iCasei) */
     .gallery-section {
-      padding: 5rem 1.5rem;
+      padding: 5rem 1.5rem 0;
       background: linear-gradient(180deg, #FAF8F5 0%, var(--color-blue-light) 50%, #FAF8F5 100%);
       border-top: 1px solid var(--color-blue-border);
-      border-bottom: 1px solid var(--color-blue-border);
     }
 
     .gallery-grid {
@@ -1378,9 +1379,12 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     }
 
     .venue-name {
-      font-size: 2.2rem;
-      margin: 0;
-      color: #26211E;
+      font-size: clamp(1.4rem, 2.4vw, 1.875rem);
+      line-height: 1.35;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      margin: 0 0 .75rem;
     }
 
     .venue-address {
@@ -1395,7 +1399,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     }
 
     .venue-address svg {
-      color: var(--color-green); /* Ícone Verde Folha #87A96B */
       flex-shrink: 0;
     }
 
@@ -1527,6 +1530,9 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       padding-top: 1.75rem;
       margin-top: 2rem;
     }
+
+    .footer-sub a { color:inherit; text-decoration:none; }
+    .footer-sub a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.2em; }
 
     /* Alerta toast sutil */
     .toast-feedback {
@@ -1767,8 +1773,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     }
 
     .verse-quote,
-    .verse-quote span,
-    .venue-address svg {
+    .verse-quote span {
       color: #34465F;
     }
 
@@ -1777,10 +1782,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .gift-card span[style],
     .schedule-card p[style] {
       color: #52647B !important;
-    }
-
-    .day-section > .shell-container > p[style] {
-      color: #FFFFFF !important;
     }
 
     .wedding-footer {
@@ -1801,7 +1802,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       border-color: #A2B6D1;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 1079px) {
       .nav-links {
         background: #4D617C;
         border-bottom-color: rgba(255, 255, 255, 0.24);
@@ -1827,6 +1828,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     h4,
     .serif-font,
     .section-title,
+    .venue-name,
     .countdown-title,
     .hero-names,
     .timeline-year,
@@ -1909,7 +1911,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .gallery-item { appearance:none; border:0; padding:0; overflow:hidden; border-radius:14px; background:#dbe3ed; cursor:zoom-in; box-shadow:0 8px 22px rgba(52,70,95,.14); }
     .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .65s cubic-bezier(.2,.7,.2,1), filter .3s ease; }
     .gallery-item:hover img, .gallery-item:focus-visible img { transform:scale(1.045); filter:saturate(1.05); }
-    .gallery-item:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    .gallery-item:focus-visible { outline:3px solid #fff; outline-offset:-3px; }
     .gallery-item--hero { grid-column:span 7; grid-row:span 4; }
     .gallery-item--portrait { grid-column:span 5; grid-row:span 2; }
     .gallery-item--wide { grid-column:span 4; grid-row:span 2; }
@@ -1955,9 +1957,9 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       text-align:center;
       overflow-wrap:break-word;
     }
-    .lightbox-close,.lightbox-nav { position:fixed; z-index:2; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; display:grid; place-items:center; cursor:pointer; backdrop-filter:blur(8px); }
-    .lightbox-close { top:1.25rem; right:1.25rem; width:46px; height:46px; border-radius:50%; font-size:2rem; }
-    .lightbox-nav { top:50%; width:48px; height:64px; border-radius:14px; font-size:2.5rem; transform:translateY(-50%); }
+    .lightbox-close,.lightbox-nav { position:fixed; z-index:2; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; display:grid; place-items:center; padding:0; cursor:pointer; backdrop-filter:blur(8px); }
+    .lightbox-close { top:1.25rem; right:1.25rem; width:46px; height:46px; border-radius:50%; }
+    .lightbox-nav { top:50%; width:48px; height:64px; border-radius:14px; transform:translateY(-50%); }
     .lightbox-prev { left:1.25rem; } .lightbox-next { right:1.25rem; }
 
     /* Cards mais compactos */
@@ -1987,13 +1989,52 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .venue-copy .venue-address { color:#34465F; }
     .venue-map { width:100%; height:clamp(270px,34vw,390px); position:relative; background:#d8e0ea; }
     .venue-map iframe { width:100%; height:100%; border:0; display:block; }
-    .venue-map-link { position:absolute; left:50%; bottom:1rem; transform:translateX(-50%); border-radius:999px; background:#fff; color:#34465F; padding:.8rem 1.35rem; text-decoration:none; font-weight:700; box-shadow:0 8px 24px rgba(28,43,61,.22); }
+    .venue-map-actions {
+      position:absolute;
+      left:50%;
+      bottom:1.75rem;
+      transform:translateX(-50%);
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:.6rem;
+      width:max-content;
+      max-width:calc(100% - 1.5rem);
+      pointer-events:none;
+    }
+    .venue-map-link {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      padding:.75rem 1.35rem;
+      border-radius:999px;
+      background:#fff;
+      color:#34465F;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 8px 24px rgba(28,43,61,.22);
+      pointer-events:auto;
+      transition:background-color .2s ease;
+    }
+    .venue-map-link:hover { background:#eaf0f7; }
+    .venue-map-link:focus-visible { outline:3px solid #34465F; outline-offset:2px; }
+    @media (max-width:480px) {
+      .venue-map-link { padding:.65rem .85rem; font-size:.875rem; }
+    }
 
-    /* Entrada suave; elementos continuam visíveis sem JavaScript. */
-    .js [data-reveal] { opacity:0; transform:translateY(28px); transition:opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); transition-delay:var(--reveal-delay,0ms); }
-    .js [data-reveal="left"] { transform:translateX(-28px); }
-    .js [data-reveal="right"] { transform:translateX(28px); }
-    .js [data-reveal].is-visible { opacity:1; transform:none; }
+    /* A entrada só altera o bloco durante a animação, preservando o hover. */
+    @keyframes section-reveal {
+      from { opacity:0; translate:var(--reveal-from, 0 28px); }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .js [data-reveal]:not(.is-visible):not(:focus-within) { opacity:0; }
+      .timeline-item:nth-child(even) { --reveal-from:28px 0; }
+      .js [data-reveal].is-visible {
+        animation:section-reveal .75s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms) backwards;
+      }
+      .js [data-reveal].is-visible:focus-within { animation-duration:0s; animation-delay:0s; }
+    }
     @media (prefers-reduced-motion:no-preference) { .welcome-couple { animation:welcomeFloat 6s ease-in-out infinite; } }
     @keyframes welcomeFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 
@@ -2006,9 +2047,8 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .welcome-couple { width:min(100%,500px); }
       .story-parallax { height:360px; background-attachment:scroll; background-position:center; margin-bottom:3rem; }
       .gallery-controls { display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:1rem; color:#fff; font-size:.85rem; }
-      .gallery-arrow { width:38px; height:38px; border:1px solid rgba(255,255,255,.6); border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.5rem; }
-      .gallery-mosaic { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:4px 9vw 18px; margin-inline:-1.5rem; }
-      .gallery-mosaic::-webkit-scrollbar { display:none; }
+      .gallery-arrow { width:38px; height:38px; border:1px solid rgba(255,255,255,.6); border-radius:50%; background:rgba(255,255,255,.12); color:#fff; display:grid; place-items:center; padding:0; }
+      .gallery-mosaic { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 9vw 0; margin-inline:-1.5rem; }
       .gallery-item,.gallery-item--hero,.gallery-item--portrait,.gallery-item--wide,.gallery-item--small { flex:0 0 82vw; height:clamp(360px,110vw,510px); scroll-snap-align:center; border-radius:16px; }
       .gifts-grid { grid-template-columns:1fr; max-width:430px; margin-inline:auto; }
       .schedule-cards { flex-direction:column; align-items:center; }
@@ -2025,7 +2065,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     }
     @media (prefers-reduced-motion:reduce) {
       *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-      .js [data-reveal] { opacity:1; transform:none; }
     }
   </style>
 
@@ -2034,11 +2073,11 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     html, body { overflow-x:clip; }
     /* Ritmo vertical uniforme para os cabeçalhos de seção */
     .countdown-section, .gallery-section, .gifts-section, .day-section, .venue-section { padding-top:clamp(4rem,7vw,5rem); }
-    .section-title { margin:0 0 .75rem !important; }
-    .section-subtitle { margin:0 auto clamp(2rem,4vw,2.75rem) !important; }
+    .section-title { margin:0 0 .75rem !important; text-wrap:balance; }
+    .section-subtitle { margin:0 auto clamp(2rem,4vw,2.75rem) !important; text-wrap:balance; }
     .sunflower-divider { margin:0 auto 1.5rem; }
 
-    /* Boas-vindas fotográficas, sem balões e sem animação */
+    /* Boas-vindas com entrada só do texto, preservando o fundo fotográfico */
     .welcome-section { min-height:clamp(440px,54vw,600px); padding:clamp(3rem,6vw,4.5rem) 1.5rem; align-items:center; justify-content:center; background-color:#34465F; background-image:linear-gradient(90deg,rgba(28,43,61,.72) 0%,rgba(28,43,61,.46) 38%,rgba(28,43,61,.08) 68%,rgba(28,43,61,.02) 100%),url('assets/boas-vindas-panorama.jpg'); background-position:center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed; }
     .welcome-content { width:min(38vw,500px); margin-right:auto; margin-left:max(1rem,calc((100vw - 1120px)/2)); position:relative; z-index:1; text-align:left; }
     .welcome-title { margin:0 0 1rem; max-width:500px; color:#fff; font-family:var(--font-serif); font-size:clamp(1.8rem,3.4vw,3rem); font-weight:800; line-height:1.15; letter-spacing:.045em; text-transform:uppercase; text-align:left; text-wrap:balance; text-shadow:0 3px 20px rgba(0,0,0,.35); }
@@ -2050,7 +2089,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .timeline-section { max-width:none; padding:clamp(4rem,7vw,5rem) 1.5rem; margin:0; background:linear-gradient(rgba(28,43,61,.64),rgba(28,43,61,.72)),url('assets/maos-dadas.jpg') center / cover fixed; box-shadow:none; clip-path:none; }
     .timeline-section > .sunflower-divider, .timeline-section > .section-title, .timeline-section > .section-subtitle, .timeline-section > .timeline, .timeline-section > .timeline-note { width:min(100%,1040px); margin-left:auto; margin-right:auto; }
     .timeline-section > .section-title { margin:0 auto .75rem !important; text-align:center !important; }
-    .timeline-section > .section-subtitle { margin:0 auto 2.5rem !important; text-align:center !important; }
     .timeline { margin-top:0; }
     .timeline-note { box-sizing:border-box; }
     .story-parallax { display:none; }
@@ -2060,8 +2098,9 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .gallery-section > .shell-container { max-width:none; width:100%; padding-inline:0; }
     .gallery-section .section-title, .gallery-section .section-subtitle { padding-inline:1.5rem; }
     .gallery-controls { display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:1rem; color:#fff; font-size:.85rem; }
-    .gallery-arrow { width:38px; height:38px; border:1px solid rgba(255,255,255,.6); border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.5rem; cursor:pointer; }
-    .gallery-mosaic { width:100%; max-width:none; display:grid; grid-template-columns:none; grid-template-rows:repeat(2,220px); grid-auto-columns:clamp(340px,32vw,460px); grid-auto-flow:column; gap:8px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.65) rgba(255,255,255,.12); padding-bottom:12px; }
+    .gallery-arrow { width:38px; height:38px; border:1px solid rgba(255,255,255,.6); border-radius:50%; background:rgba(255,255,255,.12); color:#fff; display:grid; place-items:center; padding:0; cursor:pointer; }
+    .gallery-mosaic { width:100%; max-width:none; display:grid; grid-template-columns:none; grid-template-rows:repeat(2,220px); grid-auto-columns:clamp(340px,32vw,460px); grid-auto-flow:column; gap:8px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; }
+    .gallery-mosaic::-webkit-scrollbar { display:none; }
     .gallery-item,.gallery-item--portrait,.gallery-item--wide,.gallery-item--small { grid-column:auto; grid-row:auto; border-radius:0; box-shadow:none; scroll-snap-align:start; }
     .gallery-item--hero { grid-column:auto; grid-row:span 2; }
     .venue-inner { width:100%; margin-bottom:3rem; }
@@ -2164,13 +2203,20 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     html.is-language-changing .language-transition-target { opacity:0; transform:translateY(5px); filter:blur(2px); }
     html[lang="en-GB"] .welcome-title { font-size:clamp(1.55rem,2.85vw,2.55rem); letter-spacing:.035em; }
 
-    @media (max-width:850px) {
+    @media (min-width:1080px) {
+      .nav-links { gap:clamp(.65rem, calc(5vw - 2.7rem), 1rem); }
+      .nav-links a { font-size:.8rem; letter-spacing:.04em; white-space:nowrap; }
+    }
+    @media (max-width:1079px) {
       .nav-container { gap:.45rem; }
       .nav-monogram { margin-right:auto; }
-      .nav-container > nav { margin-left:0; }
       .language-switch { margin-left:0; }
-      .nav-container > nav { position:absolute; top:100%; left:0; right:0; }
+      .nav-container > nav { position:absolute; top:100%; left:0; right:0; margin-left:0; }
       .nav-container > nav .nav-links { position:static; width:100%; box-sizing:border-box; }
+      .nav-links.open { max-height:calc(100dvh - 5rem); overflow-y:auto; }
+    }
+
+    @media (max-width:850px) {
       .welcome-section { min-height:540px; background-position:70% center; background-size:cover; background-attachment:scroll; align-items:flex-end; }
       .welcome-section::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(28,43,61,.08) 20%,rgba(28,43,61,.82) 88%); }
       .welcome-content { width:min(100%,520px); margin:0 auto; text-align:left; }
@@ -2180,7 +2226,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .timeline-section { background-attachment:scroll; }
       .gifts-grid { grid-template-columns:1fr; max-width:560px; gap:3rem; }
       .gift-card { width:min(100%,350px); min-height:0; }
-      .gallery-section .gallery-mosaic { display:flex; grid-template-rows:none; grid-auto-columns:auto; grid-auto-flow:row; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 7vw 18px; }
+      .gallery-section .gallery-mosaic { display:flex; grid-template-rows:none; grid-auto-columns:auto; grid-auto-flow:row; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 7vw 0; }
       .gallery-item,.gallery-item--hero,.gallery-item--portrait,.gallery-item--wide,.gallery-item--small { flex:0 0 82vw; height:clamp(360px,110vw,510px); grid-column:auto; grid-row:auto; scroll-snap-align:center; border-radius:14px; }
       .venue-inner > .sunflower-divider, .venue-inner > .section-title, .venue-inner > .section-subtitle, .venue-copy { width:min(calc(100% - 2rem),900px); }
       .venue-gallery { grid-template-columns:1fr 1fr; grid-template-rows:240px 180px 160px 160px; }
@@ -2208,6 +2254,157 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .gift-card .note-disclaimer { margin-top:.45rem; font-size:.76rem; line-height:1.35; }
       .venue-gallery { grid-template-rows:220px 170px 150px 150px; }
     }
+
+    .visit-section,
+    .guest-form-section,
+    .playlist-section {
+      padding:clamp(4rem,7vw,5rem) 0;
+      scroll-margin-top:72px;
+      text-align:center;
+    }
+
+    .visit-section, .playlist-section { background:#eaf0f7; color:var(--color-blue-deep); }
+    :is(.visit-section, .playlist-section) :is(.section-title, .section-subtitle) { color:inherit; }
+    .visit-grid {
+      display:grid;
+      grid-template-columns:repeat(12, minmax(0, 1fr));
+      gap:clamp(.65rem,1.15vw,1rem);
+      text-align:left;
+    }
+    .visit-place {
+      position:relative;
+      isolation:isolate;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      grid-column:span 3;
+      min-height:clamp(260px,22vw,295px);
+      padding:clamp(1rem,1.5vw,1.35rem);
+      background:var(--color-blue-deep);
+      border-radius:12px;
+      overflow:hidden;
+      color:white;
+      text-decoration:none;
+    }
+    .visit-place:nth-child(-n+3) { grid-column:span 4; }
+    .visit-place img,
+    .visit-place::before {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+    }
+    .visit-place img { z-index:-2; object-fit:cover; }
+    .visit-place::before {
+      content:"";
+      z-index:-1;
+      background:linear-gradient(180deg, transparent 15%, rgba(12,26,47,.12) 36%, rgba(12,26,47,.8) 76%, rgba(12,26,47,.93));
+    }
+    .visit-place h3 { margin:0 0 .4rem; font-size:1.35rem; letter-spacing:0; line-height:1.15; text-wrap:balance; }
+    .visit-place p { margin:0; font-size:.95rem !important; line-height:1.45 !important; text-wrap:pretty; }
+    .visit-place svg {
+      position:absolute;
+      right:1rem;
+      top:1rem;
+      width:32px;
+      height:32px;
+      padding:7px;
+      background:rgba(19,34,55,.64);
+      border-radius:50%;
+    }
+    .visit-section a:focus-visible { outline:3px solid var(--color-blue-deep); outline-offset:4px; }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      .visit-place img { transition:transform .45s ease; }
+      .visit-place:hover img { transform:scale(1.04); }
+    }
+    .visit-meta { margin-top:1rem; color:#485e78; font-size:.9rem; text-wrap:balance; }
+    .visit-transport {
+      border-top:1px solid #b6c6d9;
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      align-items:center;
+      gap:clamp(1.5rem,4vw,3.25rem);
+      text-align:left;
+      margin-top:2rem;
+      padding-top:2rem;
+    }
+    .visit-transport img { width:88px; height:auto; }
+    .visit-transport h3 { font-size:1.55rem; margin:0 0 .35rem; letter-spacing:0; }
+    .visit-transport p { margin:0; font-size:1rem !important; line-height:1.6 !important; }
+    .visit-transport a {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.6rem;
+      padding:.7rem 1.25rem;
+      border-radius:999px;
+      background:var(--color-blue-deep);
+      color:white;
+      font-weight:600;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .visit-transport a:hover { background:#475d78; }
+
+    .guest-form-section { background:#526987; color:#fff; }
+    .guest-embed { position:relative; max-width:520px; margin-inline:auto; }
+    .guest-response, .guest-playlist { display:block; border:0; width:100%; }
+    .guest-response { height:500px; }
+    .guest-playlist { max-width:720px; margin-inline:auto; border-radius:12px; }
+    .guest-embed:not([data-state="ready"]) iframe { visibility:hidden; }
+    .guest-loading, .guest-unavailable {
+      position:absolute;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:1rem;
+    }
+    .guest-embed[data-state="loading"] .guest-loading,
+    .guest-embed[data-state="error"] .guest-unavailable { display:flex; }
+    .guest-loading::before {
+      content:"";
+      width:2rem;
+      height:2rem;
+      border:3px solid #ffffff4d;
+      border-top-color:#fff;
+      border-radius:50%;
+    }
+    @keyframes guest-spin { to { transform:rotate(1turn); } }
+    @keyframes guest-in { from { opacity:0; transform:translateY(5px); } }
+    @media (prefers-reduced-motion:no-preference) {
+      .guest-loading::before { animation:guest-spin .8s linear infinite; }
+      .guest-embed[data-state="ready"] iframe { animation:guest-in .32s ease-out; }
+    }
+    .guest-unavailable button {
+      min-height:44px; padding:.65rem 1.5rem; border-radius:999px;
+      background:#fff; color:var(--color-blue-deep); cursor:pointer; font-weight:600;
+    }
+    @media (max-width:960px) {
+      .visit-grid { grid-template-columns:1fr 1fr; }
+      .visit-place, .visit-place:nth-child(-n+3) { grid-column:span 1; }
+      .visit-place:first-child { grid-column:1 / -1; }
+      .visit-transport { gap:1.5rem; }
+      .visit-transport img { width:72px; }
+    }
+    @media (max-width:800px) {
+      .visit-transport { grid-template-columns:1fr; justify-items:center; text-align:center; gap:1rem; }
+      .visit-transport p { text-wrap:pretty; max-width:56ch; }
+    }
+    @media (max-width:580px) {
+      .visit-grid {
+        display:flex;
+        overflow-x:auto;
+        scroll-snap-type:x mandatory;
+        scroll-padding-inline:20px;
+        margin-inline:-20px;
+        padding:5px 20px .85rem;
+        scrollbar-width:thin;
+        scrollbar-color:var(--color-blue-dark) transparent;
+      }
+      .visit-place { flex:0 0 82%; min-height:300px; scroll-snap-align:start; }
+    }
   </style>
 
 </head>
@@ -2228,11 +2425,14 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
           <li><a href="#presentes">Presentes</a></li>
           <li><a href="#ograndedia">O Grande Dia</a></li>
           <li><a href="#espaco">O Espaço</a></li>
+          <li><a href="#sao-paulo">São Paulo</a></li>
+          <li><a href="#recados">Recados</a></li>
+          <li><a href="#playlist">Playlist</a></li>
         </ul>
       </nav>
       <div class="language-switch" role="group" aria-label="Selecionar idioma">
         <button type="button" class="language-button" data-language="pt" aria-pressed="true" aria-label="Português"><span aria-hidden="true">🇧🇷</span> PT</button>
-        <button type="button" class="language-button" data-language="en" aria-pressed="false" aria-label="English"><span aria-hidden="true">🇬🇧</span> EN</button>
+        <button type="button" class="language-button" data-language="en" aria-pressed="false" aria-label="English"><span aria-hidden="true">🇮🇲</span> EN</button>
       </div>
       <button class="nav-toggle-btn" id="navToggle" aria-label="Abrir Menu de Navegação" aria-expanded="false" aria-controls="navMenu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2486,9 +2686,17 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       <p class="section-subtitle">Memórias ao lado das pessoas queridas que fazem parte da nossa história</p>
 
       <div class="gallery-controls" aria-label="Navegação da galeria">
-        <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Foto anterior">‹</button>
+        <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Foto anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m15 5-7 7 7 7"/>
+      </svg>
+    </button>
         <span>Deslize para ver mais</span>
-        <button type="button" class="gallery-arrow" id="galleryNext" aria-label="Próxima foto">›</button>
+        <button type="button" class="gallery-arrow" id="galleryNext" aria-label="Próxima foto">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m9 5 7 7-7 7"/>
+      </svg>
+    </button>
       </div>
 
       <div class="gallery-mosaic" id="galleryTrack">
@@ -2533,13 +2741,25 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
   </section>
 
   <dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Foto ampliada">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar foto">×</button>
-    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar foto">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m15 5-7 7 7 7"/>
+      </svg>
+    </button>
     <figure>
       <img id="lightboxImage" src="" alt="">
       <figcaption id="lightboxCaption"></figcaption>
     </figure>
-    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Próxima foto">›</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Próxima foto">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m9 5 7 7-7 7"/>
+      </svg>
+    </button>
   </dialog>
 
   <!-- 6. CONTRIBUIÇÃO / PRESENTES -->
@@ -2610,7 +2830,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         </svg>
       </div>
       <h2 class="section-title">O Grande Dia</h2>
-      <p style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--color-blue-dark); margin-top: -0.25rem; margin-bottom: 2.5rem; font-style: italic;">
+      <p class="section-subtitle">
         2 de abril de 2027
       </p>
 
@@ -2677,11 +2897,102 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
 
     <div class="venue-map" aria-label="Localização do Espaço Nova Carpe Diem">
       <iframe title="Mapa do Espaço Nova Carpe Diem" src="https://maps.google.com/maps?q=Rua%20do%20Moinho,%20330,%20Jardim%20Branca%20Flor,%20Itapecerica%20da%20Serra,%20SP&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen></iframe>
-      <a href="https://maps.google.com/?q=Rua+do+Moinho,+330,+Jardim+Branca+Flor,+Itapecerica+da+Serra,+SP" target="_blank" rel="noopener noreferrer" class="venue-map-link">Abrir no Google Maps</a>
+      <div class="venue-map-actions">
+        <a href="https://maps.google.com/?q=Rua+do+Moinho,+330,+Jardim+Branca+Flor,+Itapecerica+da+Serra,+SP" target="_blank" rel="noopener noreferrer" class="venue-map-link">Abrir no Google Maps</a>
+        <a href="https://ul.waze.com/ul?place=ChIJS1k0VdCsz5QR_8tW4C43iwU&amp;ll=-23.68575730%2C-46.83136260&amp;navigate=yes" target="_blank" rel="noopener noreferrer" class="venue-map-link">Abrir no Waze</a>
+      </div>
     </div>
   </section>
 
-  <!-- 10. ENCERRAMENTO (FOOTER) -->
+  <section id="sao-paulo" class="visit-section" aria-labelledby="visit-title">
+    <div class="shell-container">
+      <h2 id="visit-title" class="section-title">Explore São Paulo</h2>
+      <p class="section-subtitle">Vai ficar mais uns dias por aqui? Separamos sete lugares para você conhecer antes ou depois da festa.</p>
+
+      <div class="visit-grid">
+        <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Beco+do+Batman%2C+Vila+Madalena%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Beco do Batman no Google Maps">
+          <img src="assets/sao-paulo/beco-do-batman.webp" alt="" loading="lazy" decoding="async" style="object-position:40% 50%">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          <h3>Beco do Batman</h3>
+          <p>Passeie entre os grafites da Vila Madalena e pare para um café.</p>
+        </a>
+        <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Paulista%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Avenida Paulista no Google Maps">
+          <img src="assets/sao-paulo/paulista.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          <h3>Avenida Paulista</h3>
+          <p>Vá a pé de uma livraria a outra e faça uma pausa no Parque Trianon.</p>
+        </a>
+        <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=MASP%2C+Avenida+Paulista%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="MASP no Google Maps">
+          <img src="assets/sao-paulo/masp.jpg" alt="" loading="lazy" decoding="async" style="object-position:35% 50%">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          <h3>MASP</h3>
+          <p>Passe pelo vão livre sob as vigas vermelhas e suba para ver o acervo.</p>
+        </a>
+        <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Parque+Ibirapuera%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Parque Ibirapuera no Google Maps">
+          <img src="assets/sao-paulo/ibirapuera.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 43%">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          <h3>Parque Ibirapuera</h3>
+          <p>Leve uma canga e faça um piquenique à beira do lago.</p>
+        </a>
+        <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+da+Liberdade%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Liberdade no Google Maps">
+          <img src="assets/sao-paulo/liberdade.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          <h3>Liberdade</h3>
+          <p>Siga as lanternas da Galvão Bueno até encontrar seu próximo lámen.</p>
+        </a>
+        <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Pinacoteca+Luz%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Pinacoteca Luz no Google Maps">
+          <img src="assets/sao-paulo/pinacoteca.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          <h3>Pinacoteca Luz</h3>
+          <p>Descubra a arte brasileira e passeie pelo Jardim da Luz ao lado.</p>
+        </a>
+        <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Bourbon+Shopping+S%C3%A3o+Paulo%2C+Rua+Palestra+It%C3%A1lia%2C+500%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Bourbon Shopping São Paulo no Google Maps">
+          <img src="assets/sao-paulo/bourbon.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 15%">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          <h3>Bourbon Shopping São Paulo</h3>
+          <p>Um bom ponto de encontro para almoçar e fazer compras.</p>
+        </a>
+      </div>
+      <div class="visit-meta">Toque nas fotos para abrir o mapa. Confira os horários antes de sair.</div>
+      <aside class="visit-transport" aria-labelledby="visit-transport-title">
+        <img src="assets/sao-paulo/uber.svg" alt="Uber" width="88" height="31" loading="lazy">
+        <div>
+          <h3 id="visit-transport-title">Como se locomover</h3>
+          <p>Do aeroporto ao primeiro passeio, o Uber é uma opção prática. Vale baixar o app antes de viajar. Na hora de embarcar, confira a placa, o modelo do carro e a foto do motorista.</p>
+        </div>
+        <a id="uber-download" href="https://www.uber.com/br/pt-br/download/" target="_blank" rel="noopener noreferrer">Baixar o Uber <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="recados" class="guest-form-section" aria-labelledby="guest-form-title">
+    <div class="shell-container">
+      <h2 id="guest-form-title" class="section-title">Deixe seu recado</h2>
+      <p class="section-subtitle">Vamos adorar ler sua mensagem! Se tiver alguma alergia ou restrição alimentar, conte pra gente por aqui.</p>
+      <div class="guest-embed" data-state="loading">
+        <div class="guest-loading" role="status">Carregando formulário…</div>
+        <div class="guest-unavailable">
+          <span role="alert">Não conseguimos carregar o formulário.</span>
+          <button type="button">Tentar novamente</button>
+        </div>
+        <!-- O formulário é público. Isole-o das contas Google abertas no navegador. -->
+        <iframe class="guest-response" credentialless title="Formulário dos convidados" data-src="https://script.google.com/macros/s/AKfycbyfFQpwrdeWvSVTXIK9JjO6fyluUwBzo-mxlGe_xVpYa8S20GQ83E_u8cnip4dnXa16/exec" aria-busy="true"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="playlist" class="playlist-section" aria-labelledby="playlist-title">
+    <div class="shell-container">
+      <h2 id="playlist-title" class="section-title">Playlist da festa</h2>
+      <p class="section-subtitle">Qual música vai tirar você da cadeira? Peça o convite pra gente e adicione a sua no Spotify.</p>
+      <iframe class="guest-playlist" data-testid="embed-iframe" title="Playlist do casamento no Spotify"
+        src="https://open.spotify.com/embed/playlist/44nKA3YDnVJkuw16FwHOhG?utm_source=generator&amp;si=35af978543504ca6"
+        width="100%" height="352" allowfullscreen loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </section>
+
+  <!-- ENCERRAMENTO -->
   <footer class="wedding-footer">
     <div class="footer-content">
       <p class="footer-text">
@@ -2690,14 +3001,14 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
 
       <div class="footer-flags">
         <span>See you in Brazil!</span>
-        <span>🇧🇷 ❤️ 🇬🇧</span>
+        <span>🇧🇷 ❤️ 🇮🇲</span>
       </div>
 
       <img class="footer-logo" src="assets/logo-ln-flowers.png" alt="Logo floral L e N">
 
 
       <div class="footer-sub">
-        © 2027 · Levi &amp; Nicola Wedding
+        <a href="assets/sao-paulo/licencas.html" title="Licenças das imagens de São Paulo">© 2027 · Levi &amp; Nicola Wedding</a>
       </div>
     </div>
   </footer>
@@ -2722,6 +3033,25 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         'Presentes': 'Gifts',
         'O Grande Dia': 'The Big Day',
         'O Espaço': 'The Venue',
+        "Vai ficar mais uns dias por aqui? Separamos sete lugares para você conhecer antes ou depois da festa.": "Staying a little longer? Here are seven places to explore before or after the wedding.",
+        "Passeie entre os grafites da Vila Madalena e pare para um café.": "Wander through Vila Madalena’s colourful murals, then stop for coffee.",
+        "Vá a pé de uma livraria a outra e faça uma pausa no Parque Trianon.": "Browse the bookshops on foot and take a break in Trianon Park.",
+        "Passe pelo vão livre sob as vigas vermelhas e suba para ver o acervo.": "Walk under the red beams, then head upstairs to see the art collection.",
+        "Leve uma canga e faça um piquenique à beira do lago.": "Pack a picnic and find a quiet spot by the lake.",
+        "Siga as lanternas da Galvão Bueno até encontrar seu próximo lámen.": "Follow the lanterns along Galvão Bueno for a bowl of ramen.",
+        "Descubra a arte brasileira e passeie pelo Jardim da Luz ao lado.": "Discover Brazilian art and stroll through Jardim da Luz next door.",
+        "Um bom ponto de encontro para almoçar e fazer compras.": "Meet up with friends for lunch and a little shopping.",
+        "Toque nas fotos para abrir o mapa. Confira os horários antes de sair.": "Tap a photo to open the map. Check opening times before you go.",
+        "Como se locomover": "Getting around",
+        "Do aeroporto ao primeiro passeio, o Uber é uma opção prática. Vale baixar o app antes de viajar. Na hora de embarcar, confira a placa, o modelo do carro e a foto do motorista.": "From the airport to your first day out, Uber is a handy way to get around. Download the app before you travel and check the number plate, car model and driver’s photo before getting in.",
+        "Baixar o Uber": "Download Uber",
+        "Deixe seu recado": "Leave us a message",
+        "Vamos adorar ler sua mensagem! Se tiver alguma alergia ou restrição alimentar, conte pra gente por aqui.": "We’d love to hear from you! You can also tell us about any food allergies or dietary requirements here.",
+        "Carregando formulário…": "Loading form…",
+        "Não conseguimos carregar o formulário.": "We couldn’t load the form.",
+        "Tentar novamente": "Try again",
+        "Playlist da festa": "Wedding playlist",
+        "Qual música vai tirar você da cadeira? Peça o convite pra gente e adicione a sua no Spotify.": "What song will get you on the dance floor? Ask us for an invite to add it on Spotify.",
         'Sejam bem-vindos': 'Welcome',
         'ao nosso site!': 'to our wedding website!',
         'A melhor forma de compartilhar esse momento com vocês é vivendo juntos esse sonho!': 'The best way to share this moment with you is to live this dream together!',
@@ -2785,12 +3115,24 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         'Romanos 1:20': 'Romans 1:20',
         'É nesse lugar, cercados pela criação de Deus e pelas pessoas que amamos, que queremos agradecer pela nossa história, fazer nossos votos e começar nossa vida a dois. 🤍': 'In this place, surrounded by God’s creation and the people we love, we want to give thanks for our story, exchange our vows and begin our life together. 🤍',
         'Abrir no Google Maps': 'Open in Google Maps',
+        'Abrir no Waze': 'Open in Waze',
         '"Estamos contando os dias para celebrar, comer, beber, dançar, cantar e criar memórias incríveis ao lado de vocês."': '“We are counting down the days until we can celebrate, eat, drink, dance, sing and create wonderful memories with you.”',
         'Copiado com sucesso!': 'Copied successfully!',
+        'Recados': 'Messages',
         '10 conto': '10 pounds'
       }));
 
       const englishAttributes = new Map(Object.entries({
+        'Licenças das imagens de São Paulo': 'São Paulo photo licences',
+        "Beco do Batman no Google Maps": "Beco do Batman on Google Maps",
+        "Avenida Paulista no Google Maps": "Avenida Paulista on Google Maps",
+        "MASP no Google Maps": "MASP on Google Maps",
+        "Parque Ibirapuera no Google Maps": "Parque Ibirapuera on Google Maps",
+        "Liberdade no Google Maps": "Liberdade on Google Maps",
+        "Pinacoteca Luz no Google Maps": "Pinacoteca Luz on Google Maps",
+        "Bourbon Shopping São Paulo no Google Maps": "Bourbon Shopping São Paulo on Google Maps",
+        "Playlist do casamento no Spotify": "Wedding playlist on Spotify",
+        'Formulário dos convidados': 'Guest form',
         'Levi e Nikki no casamento civil': 'Levi and Nikki at their civil wedding',
         'Levi e Nikki à mesa com Adam e Julie': 'Levi and Nikki at the table with Adam and Julie',
         'Levi e Nikki juntos no Brasil': 'Levi and Nikki together in Brazil',
@@ -2872,6 +3214,51 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       const languageTransitionTargets = document.querySelectorAll('main > section, main > .timeline-section, footer');
       languageTransitionTargets.forEach(element => element.classList.add('language-transition-target'));
 
+      const guestEmbed = document.querySelector('.guest-embed');
+      const guestFrame = guestEmbed.querySelector('iframe');
+      let guestWindow;
+      let guestOrigin;
+      let guestTimeout;
+
+      function syncGuestLanguage() {
+        guestWindow?.postMessage({ type: 'wedding:language', lang: currentLanguage }, guestOrigin);
+      }
+
+      // Apps Script renders the actual form inside nested frames. Only accept its layout signal.
+      window.addEventListener('message', ({ origin, source, data }) => {
+        if (data?.type !== 'wedding:form-size' || !Number.isInteger(data.height)) return;
+        if (!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com)$/.test(origin)) return;
+        let frame = source;
+        while (frame && frame !== window && frame !== guestFrame.contentWindow && frame !== frame.parent) {
+          frame = frame.parent;
+        }
+        if (frame !== guestFrame.contentWindow) return;
+
+        clearTimeout(guestTimeout);
+        guestFrame.style.height = Math.min(1600, Math.max(300, data.height)) + 'px';
+        guestFrame.setAttribute('aria-busy', 'false');
+        guestEmbed.dataset.state = 'ready';
+        if (guestWindow !== source) {
+          guestWindow = source;
+          guestOrigin = origin;
+          syncGuestLanguage();
+        }
+      });
+
+      function loadGuestForm() {
+        guestEmbed.dataset.state = 'loading';
+        guestFrame.setAttribute('aria-busy', 'true');
+        const formUrl = new URL(guestFrame.dataset.src, document.baseURI);
+        formUrl.searchParams.set('lang', currentLanguage);
+        guestFrame.src = formUrl.href;
+        guestTimeout = setTimeout(() => {
+          guestFrame.setAttribute('aria-busy', 'false');
+          guestEmbed.dataset.state = 'error';
+        }, 20000);
+      }
+      guestEmbed.querySelector('button').addEventListener('click', loadGuestForm);
+
+      const uberDownload = document.getElementById('uber-download');
       const applyLanguage = language => {
         currentLanguage = language === 'en' ? 'en' : 'pt';
         document.documentElement.lang = currentLanguage === 'en' ? 'en-GB' : 'pt-BR';
@@ -2886,6 +3273,11 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         translatedAttributes.forEach(({ element, attribute, original }) => {
           element.setAttribute(attribute, currentLanguage === 'en' ? (englishAttributes.get(original) || original) : original);
         });
+
+        syncGuestLanguage();
+        uberDownload.href = currentLanguage === 'en'
+          ? 'https://www.uber.com/global/en/ride/app/'
+          : 'https://www.uber.com/br/pt-br/download/';
 
         document.querySelectorAll('[data-language]').forEach(button => {
           button.setAttribute('aria-pressed', String(button.dataset.language === currentLanguage));
@@ -2922,6 +3314,17 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       const savedLanguage = localStorage.getItem('wedding-language');
       const initialLanguage = savedLanguage || (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en');
       applyLanguage(initialLanguage);
+
+      if ('IntersectionObserver' in window) {
+        const guestObserver = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          guestObserver.disconnect();
+          loadGuestForm();
+        }, { rootMargin: '800px 0px' });
+        guestObserver.observe(guestEmbed);
+      } else {
+        loadGuestForm();
+      }
 
       // 1. Menu Mobile Toggle
       const navToggle = document.getElementById('navToggle');
@@ -3034,24 +3437,32 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       }
 
 
-      // 5. Entradas suaves conforme as seções aparecem
-      const revealTargets = document.querySelectorAll('.section-title, .section-subtitle, .countdown-card, .timeline-item, .gallery-item, .gift-card, .schedule-card, .venue-gallery, .venue-copy');
-      revealTargets.forEach((element, index) => {
-        element.setAttribute('data-reveal', index % 2 && element.classList.contains('timeline-item') ? 'right' : 'up');
-        element.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 70}ms`);
-      });
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // 5. Cada bloco entra uma vez. O banner principal já nasce visível.
+      if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
         const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
+          let delay = 0;
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            observer.unobserve(target);
+            target.style.setProperty('--reveal-delay', delay + 'ms');
+            target.classList.add('is-visible');
+            delay = Math.min(delay + 70, 210);
+          }
+        }, { rootMargin: '0px 0px -6% 0px' });
+
+        // Nos contêineres de layout, observe os itens separadamente, sem animar o pai também.
+        const groups = '.shell-container, .venue-inner, .countdown-grid, .timeline, .gallery-mosaic, .schedule-cards, .visit-grid';
+        function observeBlocks(container) {
+          for (const block of container.children) {
+            if (block.matches(groups)) {
+              observeBlocks(block);
+            } else {
+              block.setAttribute('data-reveal', '');
+              revealObserver.observe(block);
             }
-          });
-        }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-        revealTargets.forEach(element => revealObserver.observe(element));
-      } else {
-        revealTargets.forEach(element => element.classList.add('is-visible'));
+          }
+        }
+        document.querySelectorAll('body > section:not(#inicio), body > footer').forEach(observeBlocks);
       }
 
       // 6. Galeria: carrossel no mobile e lightbox em qualquer tela
