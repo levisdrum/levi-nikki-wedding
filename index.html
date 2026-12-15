@@ -587,7 +587,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
 
     @media (max-width: 600px) {
       .countdown-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.85rem;
       }
     }
@@ -601,6 +601,16 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       box-shadow: 0 6px 18px rgba(244, 180, 0, 0.12);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       position: relative;
+    }
+
+    @media (max-width: 360px) {
+      .countdown-card {
+        padding-inline: .4rem;
+      }
+
+      .countdown-label {
+        letter-spacing: .08em;
+      }
     }
 
     .countdown-card:hover {
@@ -987,8 +997,8 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     }
 
     @media (min-width: 769px) {
-      .timeline-media--offset {
-        margin-inline-start: 5%;
+      .timeline-item {
+        justify-content: space-between;
       }
     }
 
@@ -1911,7 +1921,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .gift-card { padding:1rem 1.1rem 1.15rem; min-height:560px; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
     .gift-card p, .gift-card li { font-size:.9rem !important; line-height:1.55 !important; }
     .gift-title { font-size:1.25rem; line-height:1.25; }
-    .gift-character { width:100%; height:130px; object-fit:cover; object-position:50% 13%; margin:-.25rem 0 .55rem; border-radius:12px; background:#fff; }
     .gift-header { margin-bottom:.75rem; }
     .bank-info-list { display:grid; grid-template-columns:1fr 1fr; gap:.4rem .75rem; margin-bottom:.75rem; }
     .bank-info-item { display:flex; flex-direction:column; align-items:flex-start; padding:.45rem .55rem; border:1px solid #e3eaf2; border-radius:9px; }
@@ -1957,7 +1966,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .gallery-mosaic::-webkit-scrollbar { display:none; }
       .gallery-item,.gallery-item--hero,.gallery-item--portrait,.gallery-item--wide,.gallery-item--small { flex:0 0 82vw; height:clamp(360px,110vw,510px); scroll-snap-align:center; border-radius:16px; }
       .gifts-grid { grid-template-columns:1fr; max-width:430px; margin-inline:auto; }
-      .gift-character { height:130px; }
       .schedule-cards { flex-direction:column; align-items:center; }
       .schedule-card { width:min(100%,320px); }
       .venue-inner { width:min(calc(100% - 2rem),1040px); }
@@ -1988,7 +1996,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .welcome-section { min-height:clamp(440px,54vw,600px); padding:clamp(3rem,6vw,4.5rem) 1.5rem; align-items:center; justify-content:center; background-color:#34465F; background-image:linear-gradient(90deg,rgba(28,43,61,.72) 0%,rgba(28,43,61,.46) 38%,rgba(28,43,61,.08) 68%,rgba(28,43,61,.02) 100%),url('assets/boas-vindas-panorama.jpg'); background-position:center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed; }
     .welcome-content { width:min(38vw,500px); margin-right:auto; margin-left:max(1rem,calc((100vw - 1120px)/2)); position:relative; z-index:1; text-align:left; }
     .welcome-title { margin:0 0 1rem; max-width:500px; color:#fff; font-family:var(--font-serif); font-size:clamp(1.8rem,3.4vw,3rem); font-weight:800; line-height:1.15; letter-spacing:.045em; text-transform:uppercase; text-align:left; text-wrap:balance; text-shadow:0 3px 20px rgba(0,0,0,.35); }
-    .welcome-title-line { display:block; white-space:nowrap; }
+    .welcome-title-line { display:block; }
     .welcome-message { max-width:470px; margin:0; color:#fff; font-family:var(--font-sans); font-size:clamp(1rem,1.35vw,1.1rem) !important; font-weight:500 !important; line-height:1.75 !important; text-align:left; text-shadow:0 2px 12px rgba(0,0,0,.45); }
     .welcome-couple { animation:none !important; }
 
@@ -2026,19 +2034,54 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     /* Personagens ficam ao lado dos cards, como parte da composição */
     .gifts-section { max-width:1180px; padding-bottom:0; overflow:hidden; }
     .gifts-section > .section-title, .gifts-section > .section-subtitle { text-align:center; margin-left:auto !important; margin-right:auto !important; }
-    .gifts-grid { grid-template-columns:1fr 1fr; gap:1.5rem; max-width:1100px; margin-inline:auto; align-items:end; }
-    .gift-person { position:relative; min-height:405px; display:flex; align-items:flex-end; box-sizing:border-box; }
+    .gifts-grid { grid-template-columns:minmax(0,1fr); max-width:536px; margin-inline:auto; align-items:end; }
     .gift-card { width:clamp(280px,29vw,350px); height:368px; min-height:0; padding-bottom:1.35rem; box-sizing:border-box; position:relative; z-index:2; overflow:visible; }
-    .gift-card--nikki > p { margin-bottom:.65rem !important; }
-    .gift-card--nikki .bank-info-list { gap:.35rem; margin-bottom:.45rem; }
-    .gift-card--nikki .bank-info-item { padding:.4rem .5rem; }
-    .gift-card--nikki .note-disclaimer { margin-top:.35rem; }
-    .gift-person--levi { justify-content:flex-end; padding-left:150px; }
-    .gift-person--nikki { justify-content:flex-start; padding-right:150px; }
-    .gift-character { position:absolute; z-index:1; width:280px; height:auto; max-height:445px; object-fit:contain; margin:0; border-radius:0; background:transparent; pointer-events:none; }
-    .gift-character--levi { left:-20px; bottom:0; }
-    .gift-character--nikki { right:-18px; bottom:0; }
-    .gift-speech { position:absolute; z-index:3; left:55px; top:-72px; padding:.62rem .9rem; border:2px solid #34465f; border-radius:50%; background:#fff; color:#34465f; font:800 .82rem/1.15 var(--font-sans); white-space:nowrap; transform:rotate(-4deg); box-shadow:0 5px 14px rgba(28,43,61,.16); }
+    .gift-person {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,350px) minmax(0,1fr);
+      align-items:end;
+      justify-items:center;
+      gap:.75rem;
+    }
+    .gifts-section .gifts-grid { max-width:900px; }
+    .gift-person .gift-card { width:100%; height:auto; }
+    .gift-portrait {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:1.25rem;
+      min-width:0;
+    }
+    .gift-portrait--nikki { order:1; }
+    .gift-portrait .gift-character {
+      display:block;
+      width:100%;
+      max-width:235px;
+      height:auto;
+      margin:0;
+      border-radius:0;
+      background:transparent;
+    }
+    .gift-speech {
+      position:relative;
+      padding:.55rem .75rem;
+      border:2px solid #34465f;
+      border-radius:999px;
+      background:#fff;
+      color:#34465f;
+      font:800 .82rem/1.15 var(--font-sans);
+      white-space:nowrap;
+    }
+    @media (max-width:700px) {
+      .gift-person { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .gift-portrait--nikki { order:0; }
+      .gift-portrait .gift-character { max-width:120px; }
+      .gift-person .gift-card {
+        grid-column:1 / -1;
+        grid-row:2;
+        max-width:350px;
+      }
+    }
     .gift-speech::after { content:""; position:absolute; left:28px; bottom:-13px; width:18px; height:18px; background:#fff; border-right:2px solid #34465f; border-bottom:2px solid #34465f; transform:rotate(45deg) skew(8deg,8deg); }
 
     /* O Grande Dia: mesmo tratamento visual nos dois horários */
@@ -2090,11 +2133,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .welcome-message { margin:0; }
       .timeline-section { background-attachment:scroll; }
       .gifts-grid { grid-template-columns:1fr; max-width:560px; gap:3rem; }
-      .gift-person { min-height:405px; }
-      .gift-person--levi { justify-content:flex-end; padding-left:120px; }
-      .gift-person--nikki { justify-content:flex-start; padding-right:120px; }
       .gift-card { width:min(100%,350px); min-height:0; }
-      .gift-character { width:240px; }
       .gallery-section .gallery-mosaic { display:flex; grid-template-rows:none; grid-auto-columns:auto; grid-auto-flow:row; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 7vw 18px; }
       .gallery-item,.gallery-item--hero,.gallery-item--portrait,.gallery-item--wide,.gallery-item--small { flex:0 0 82vw; height:clamp(360px,110vw,510px); grid-column:auto; grid-row:auto; scroll-snap-align:center; border-radius:14px; }
       .venue-inner > .sunflower-divider, .venue-inner > .section-title, .venue-inner > .section-subtitle, .venue-copy { width:min(calc(100% - 2rem),900px); }
@@ -2109,11 +2148,8 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .welcome-content { margin:0; }
       .welcome-title { font-size:clamp(1.5rem,6.6vw,1.8rem); }
       html[lang="en-GB"] .welcome-title { font-size:clamp(1.32rem,5.7vw,1.65rem); letter-spacing:.025em; }
-      .gifts-section { padding-left:.75rem; padding-right:.75rem; padding-bottom:1.75rem; }
+      .gifts-section { padding-left:.75rem; padding-right:.75rem; padding-bottom:3rem; }
       .gifts-grid { gap:2.25rem; }
-      .gift-person { min-height:0; padding:0; align-items:flex-end; overflow:visible; }
-      .gift-person--levi { justify-content:flex-end; z-index:1; }
-      .gift-person--nikki { justify-content:flex-start; z-index:2; }
       .gift-card { width:280px; height:auto; min-height:0; padding:.7rem .8rem 1rem; }
       .gift-card p, .gift-card li { font-size:.84rem !important; line-height:1.45 !important; }
       .gift-card > p { margin-bottom:.55rem !important; }
@@ -2124,10 +2160,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .gift-card .bank-info-list { gap:.35rem; margin-bottom:.55rem; }
       .gift-card .bank-info-item { padding:.48rem .55rem; }
       .gift-card .note-disclaimer { margin-top:.45rem; font-size:.76rem; line-height:1.35; }
-      .gift-character { width:185px; height:270px; max-height:none; bottom:0; object-fit:contain; object-position:50% bottom; }
-      .gift-character--levi { left:-12px; bottom:-3rem; }
-      .gift-character--nikki { right:-30px; bottom:-1.75rem; }
-      .gift-speech { left:22px; top:24px; padding:.5rem .68rem; font-size:.7rem; }
       .venue-gallery { grid-template-rows:220px 170px 150px 150px; }
     }
   </style>
@@ -2265,7 +2297,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
           <span class="timeline-badge badge-yellow">Julho de 2025</span>
           <p class="timeline-text">De volta à Ilha de Man, eles passam duas semanas entre a conferência, passeios e encontros com amigos. A amizade começa a virar algo a mais.</p>
         </div>
-        <div class="timeline-media timeline-media--collection timeline-media--offset">
+        <div class="timeline-media timeline-media--collection">
           <div class="polaroid timeline-polaroid rot-left-2">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-item-03-a.jpg" alt="Levi e Nikki reunidos com amigos durante a conferência" class="polaroid-img-real" loading="lazy">
@@ -2295,7 +2327,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
           <span class="timeline-badge">24 de dezembro de 2025</span>
           <p class="timeline-text">Levi passa dezembro na Ilha de Man e pede Nikki em namoro na véspera de Natal.</p>
         </div>
-        <div class="timeline-media timeline-media--collection timeline-media--offset">
+        <div class="timeline-media timeline-media--collection">
           <div class="polaroid timeline-polaroid rot-right-2">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-item-04-a.jpg" alt="Levi e Nikki juntos em uma fotografia instantânea" class="polaroid-img-real" loading="lazy">
@@ -2362,7 +2394,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
           <span class="timeline-badge badge-yellow">21 a 30 de agosto de 2026 · Ilha de Man</span>
           <p class="timeline-text">Em Peel, na Ilha de Man, Levi pede Nikki em casamento. Ela diz sim!</p>
         </div>
-        <div class="timeline-media timeline-media--collection timeline-media--offset">
+        <div class="timeline-media timeline-media--collection">
           <div class="polaroid timeline-polaroid rot-left-1">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-engagement.jpg" alt="Levi e Nikki celebrando o pedido de casamento" class="polaroid-img-real" loading="lazy">
@@ -2474,14 +2506,19 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     </div>
     <h2 class="section-title">Presentes</h2>
     <p class="section-subtitle">
-      A presença de vocês é o nosso maior presente. Se também quiserem nos presentear, deixamos as opções para contribuir com o começo da nossa vida a dois.
+      A presença de vocês é o nosso maior presente. Se também quiserem nos presentear, vocês podem contribuir via Pix com o começo da nossa vida a dois.
     </p>
 
     <div class="gifts-grid">
       <!-- Levi · Pix (Brasil) -->
-      <div class="gift-person gift-person--levi">
+      <div class="gift-person">
+        <div class="gift-portrait">
         <span class="gift-speech">10 conto</span>
         <img class="gift-character gift-character--levi" src="assets/levi-contribuicao-v2.png" alt="Ilustração de Levi apresentando as informações de contribuição" loading="lazy">
+        </div>
+        <div class="gift-portrait gift-portrait--nikki">
+          <img class="gift-character" src="assets/nikki-contribuicao-v3.png" alt="" loading="lazy">
+        </div>
         <div class="gift-card gift-card--levi">
         <div class="gift-header">
           <span class="gift-flag" aria-hidden="true">🇧🇷</span>
@@ -2514,46 +2551,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         </div>
       </div>
 
-      <!-- Nikki · Transferência (Ilha de Man) -->
-      <div class="gift-person gift-person--nikki">
-        <img class="gift-character gift-character--nikki" src="assets/nikki-contribuicao-v3.png" alt="Ilustração de Nikki de costas olhando sobre o ombro" loading="lazy">
-        <div class="gift-card gift-card--nikki">
-        <div class="gift-header">
-          <span class="gift-flag" aria-hidden="true">🇮🇲</span>
-          <div>
-            <h3 class="gift-title">Nikki · Transferência (Ilha de Man)</h3>
-            <span style="font-size:0.85rem; color:var(--text-muted);">Bank Transfer in British Pounds (£)</span>
-          </div>
-        </div>
-
-        <p style="color:#4B443E; font-size:0.95rem; margin-bottom: 1.25rem;">
-          Para amigos e familiares internacionais que preferem contribuir em GBP:
-        </p>
-
-        <ul class="bank-info-list">
-          <li class="bank-info-item">
-            <span class="bank-info-label">Banco</span>
-            <span class="bank-info-val">A confirmar</span>
-          </li>
-          <li class="bank-info-item">
-            <span class="bank-info-label">Conta</span>
-            <span class="bank-info-val">A confirmar</span>
-          </li>
-          <li class="bank-info-item">
-            <span class="bank-info-label">Sort code</span>
-            <span class="bank-info-val">A confirmar</span>
-          </li>
-          <li class="bank-info-item">
-            <span class="bank-info-label">Moeda</span>
-            <span class="bank-info-val">GBP (£)</span>
-          </li>
-        </ul>
-
-        <div class="note-disclaimer">
-          ⚠️ Dados ilustrativos — a confirmar em breve pelos noivos.
-        </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -2722,20 +2719,13 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         'Galeria de Lembranças': 'Gallery of Memories',
         'Memórias ao lado das pessoas queridas que fazem parte da nossa história': 'Memories with the loved ones who are part of our story',
         'Deslize para ver mais': 'Swipe to see more',
-        'A presença de vocês é o nosso maior presente. Se também quiserem nos presentear, deixamos as opções para contribuir com o começo da nossa vida a dois.': 'Your presence is the greatest gift we could receive. If you would also like to give us a present, here are a few ways to contribute to the beginning of our life together.',
+        'A presença de vocês é o nosso maior presente. Se também quiserem nos presentear, vocês podem contribuir via Pix com o começo da nossa vida a dois.': 'Your presence is the greatest gift we could receive. If you would also like to give us a present, you can contribute via Pix as we begin our life together.',
         'Levi · Pix (Brasil)': 'Levi · Pix (Brazil)',
         'Transferência instantânea em Reais (R$)': 'Instant transfer in Brazilian reais (R$)',
         'Você pode transferir diretamente usando a chave Pix abaixo:': 'You can transfer directly using the Pix key below:',
         'Chave Pix (Celular)': 'Pix key (Mobile number)',
         'Copiar': 'Copy',
         '* Confirme o nome do titular (Levi) antes de enviar.': '* Please confirm the account holder’s name (Levi) before sending.',
-        'Nikki · Transferência (Ilha de Man)': 'Nikki · Bank transfer (Isle of Man)',
-        'Para amigos e familiares internacionais que preferem contribuir em GBP:': 'For international friends and family who would prefer to contribute in GBP:',
-        'Banco': 'Bank',
-        'Conta': 'Account',
-        'A confirmar': 'To be confirmed',
-        'Moeda': 'Currency',
-        '⚠️ Dados ilustrativos — a confirmar em breve pelos noivos.': '⚠️ Placeholder details — to be confirmed by the couple soon.',
         '2 de abril de 2027': '2 April 2027',
         'Chegada dos convidados': 'Guest arrival',
         'Recepção com welcome drink e boas-vindas': 'Welcome reception and drinks',
