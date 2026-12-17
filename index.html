@@ -1145,45 +1145,73 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       color: var(--color-blue-dark);
     }
 
-    .pix-box {
-      margin-top: auto;
-      background: #FAF8F5;
-      border: 1.5px solid var(--color-blue); /* Borda em Azul Suave */
+    .gift-details {
+      margin: 0;
       border-radius: 12px;
-      padding: 1rem;
+      color: var(--color-blue-deep);
+      text-align: left;
+    }
+
+    .gift-details > div {
+      position: relative;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
+      flex-direction: column;
+      justify-content: center;
+      gap: .18rem;
+      min-height: 64px;
+      padding: .55rem 48px .55rem 0;
     }
-
-    .pix-key {
-      font-family: monospace;
-      font-size: 1.05rem;
+    .gift-details > div + div { border-top: 1px solid #dce5ef; }
+    .gift-details dt {
+      color: #52647b;
+      font-size: .7rem;
       font-weight: 600;
-      color: #2D2723;
-      letter-spacing: 0.04em;
-      word-break: break-all;
+      line-height: 1.35;
+      letter-spacing: .07em;
+      text-transform: uppercase;
     }
+    .gift-details dd { margin:0; font-size:1rem; font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+    .pix-key { font-variant-numeric:tabular-nums; letter-spacing:.035em; }
 
+    /* O ícone é compacto, mas toda a área de 44 px responde ao toque. */
     .btn-copy {
-      background: var(--color-blue); /* Botão em Azul Suave principal */
-      color: #FFFFFF;
-      border: 1px solid #5A83A6;
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--color-blue-deep);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
     }
-
-    .btn-copy:hover {
-      background: var(--color-blue-dark);
+    .btn-copy::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      z-index: -1;
+      border-radius: 50%;
+      background: #eaf0f7;
+      transition: background .16s ease, transform .16s ease;
+    }
+    .btn-copy svg { width:18px; height:18px; }
+    .btn-copy:hover::before { background:#d7e3f1; }
+    .btn-copy:active::before { transform:scale(.92); }
+    .btn-copy:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+    .btn-copy.is-copied::before { background:var(--color-blue-deep); }
+    .btn-copy.is-copied svg { display:none; }
+    .btn-copy.is-copied::after {
+      content: "";
+      width: 6px;
+      height: 12px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: translateY(-1px) rotate(45deg);
     }
 
     .bank-info-list {
@@ -1539,6 +1567,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       position: fixed;
       bottom: 2rem;
       right: 2rem;
+      max-width: calc(100% - 4rem);
       background: #2D2723;
       color: #FFFFFF;
       padding: 0.85rem 1.4rem;
@@ -1725,7 +1754,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .venue-name,
     .venue-address,
     .venue-featured-caption,
-    .pix-key,
     .bank-info-val {
       color: #34465F;
     }
@@ -1763,7 +1791,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       border-color: rgba(255, 255, 255, 0.64);
     }
 
-    .pix-box,
     .schedule-icon,
     .verse-quote,
     .venue-featured-banner {
@@ -1971,7 +1998,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     .gift-header { margin-bottom:.75rem; }
     .bank-info-list { display:grid; grid-template-columns:1fr 1fr; gap:.4rem .75rem; margin-bottom:.75rem; }
     .bank-info-item { display:flex; flex-direction:column; align-items:flex-start; padding:.45rem .55rem; border:1px solid #e3eaf2; border-radius:9px; }
-    .pix-box { padding:.85rem; }
     .bank-info-item { padding:.55rem 0; }
     .schedule-cards { gap:1.15rem; margin-top:1.75rem; }
     .schedule-card { padding:1.35rem 1.5rem; min-width:220px; max-width:300px; }
@@ -2080,7 +2106,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     /* Boas-vindas com entrada só do texto, preservando o fundo fotográfico */
     .welcome-section { min-height:clamp(440px,54vw,600px); padding:clamp(3rem,6vw,4.5rem) 1.5rem; align-items:center; justify-content:center; background-color:#34465F; background-image:linear-gradient(90deg,rgba(28,43,61,.72) 0%,rgba(28,43,61,.46) 38%,rgba(28,43,61,.08) 68%,rgba(28,43,61,.02) 100%),url('assets/boas-vindas-panorama.jpg'); background-position:78% center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed; }
     .welcome-content { width:min(38vw,500px); margin-right:auto; margin-left:max(1rem,calc((100vw - 1120px)/2)); position:relative; z-index:1; text-align:left; }
-    .welcome-title { margin:0 0 1rem; max-width:500px; color:#fff; font-family:var(--font-serif); font-size:clamp(1.8rem,3.4vw,3rem); font-weight:800; line-height:1.15; letter-spacing:.045em; text-transform:uppercase; text-align:left; text-wrap:balance; text-shadow:0 3px 20px rgba(0,0,0,.35); }
+    .welcome-title { margin:0 0 1rem; max-width:500px; color:#fff; font-family:var(--font-serif); font-size:clamp(1.5rem,3vw,2.5rem); font-weight:800; line-height:1.15; letter-spacing:.045em; text-transform:uppercase; text-align:left; text-wrap:balance; text-shadow:0 3px 20px rgba(0,0,0,.35); }
     .welcome-title-line { display:block; }
     .welcome-message { max-width:470px; margin:0; color:#fff; font-family:var(--font-sans); font-size:clamp(1rem,1.35vw,1.1rem) !important; font-weight:500 !important; line-height:1.75 !important; text-align:left; text-shadow:0 2px 12px rgba(0,0,0,.45); }
     .welcome-couple { animation:none !important; }
@@ -2130,6 +2156,12 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     }
     .gifts-section .gifts-grid { max-width:900px; }
     .gift-person .gift-card { width:100%; height:auto; }
+    html:lang(en) .gift-card--levi,
+    html:not(:lang(en)) .gift-card--nikki { display:none; }
+    .gift-header .gift-currency { font-size:.85rem; color:#52647B; }
+    .gift-card--nikki .gift-header { margin-bottom:0; }
+    .gift-intro { color:#52647B; margin:0 0 .5rem; }
+    .gift-note { margin:0; padding-top:.85rem; border-top:1px solid #dce5ef; color:#52647B; text-align:center; text-wrap:balance; }
     .gift-portrait {
       display:flex;
       flex-direction:column;
@@ -2159,17 +2191,17 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     }
     .gift-speech::after { content:""; position:absolute; left:28px; bottom:-13px; width:18px; height:18px; background:#fff; border-right:2px solid #34465f; border-bottom:2px solid #34465f; transform:rotate(45deg) skew(8deg,8deg); }
 
-    /* No celular, só a chave e o botão ficam entre os noivos. */
+    /* No celular, os dados de pagamento ficam entre os noivos. */
     @media (max-width:700px) {
       .gifts-section { padding-bottom:3rem; }
       .gift-person {
-        grid-template-columns:1fr clamp(9.75rem,46vw,17rem) 1fr;
+        grid-template-columns:1fr clamp(11.25rem,51vw,17rem) 1fr;
         grid-template-areas:
           "header header header"
           "intro  intro  intro"
-          "levi   pix    nikki"
+          "levi   details nikki"
           "note   note   note";
-        gap:0 2px;
+        gap:0 4px;
       }
       .gift-portrait { grid-area:levi; width:100%; gap:1rem; }
       .gift-portrait--nikki { grid-area:nikki; }
@@ -2178,16 +2210,20 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .gift-speech::after { left:40%; width:12px; height:12px; bottom:-9px; }
       .gift-person .gift-card { display:contents; }
       .gift-card .gift-header { grid-area:header; gap:.55rem; margin-bottom:.4rem; padding:0; border:0; }
-      .gift-card .gift-title, .gift-header span[style], .gift-card > p[style] { color:#fff !important; }
+      .gift-card--nikki .gift-header { margin-bottom:1.25rem; }
+      .gift-card .gift-title, .gift-header .gift-currency, .gift-person .gift-card > p { color:#fff !important; }
       .gift-card > p { text-align:center; text-wrap:balance; }
-      .gift-card > p:first-of-type { grid-area:intro; margin-bottom:1.25rem !important; }
-      .gift-card > p:last-child { grid-area:note; margin:1rem 0 0 !important; }
-      .gift-card .pix-box {
-        grid-area:pix; align-self:center; width:100%; flex-direction:column; gap:.75rem;
-        margin:0; padding:1rem .55rem; background:#fff; text-align:center;
+      .gift-intro { grid-area:intro; margin-bottom:1.25rem; }
+      .gift-note { grid-area:note; margin-top:1rem; padding:0; border:0; }
+      .gift-card .gift-details {
+        grid-area:details; align-self:center; width:100%;
+        padding:.15rem .25rem .15rem .75rem; background:#fff;
       }
-      .gift-card .pix-key { white-space:nowrap; font-size:1rem; letter-spacing:.03em; }
-      .gift-card .btn-copy { justify-content:center; width:100%; min-height:44px; padding:.6rem .25rem; }
+      /* A mão sobe em relação ao centro da fileira à medida que a ilustração cresce. */
+      .gift-card .pix-box { margin-bottom:clamp(0rem,20vw - 5rem,3.5rem); }
+      .gift-details > div { padding-right:46px; }
+      .gift-details dt { font-size:.65rem; letter-spacing:.045em; }
+      .gift-details dd { font-size:clamp(.88rem,3.85vw,1rem); }
     }
 
     /* O Grande Dia: mesmo tratamento visual nos dois horários */
@@ -2222,7 +2258,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
 
     .language-transition-target { transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1),filter .16s ease; }
     html.is-language-changing .language-transition-target { opacity:0; transform:translateY(5px); filter:blur(2px); }
-    html[lang="en-GB"] .welcome-title { font-size:clamp(1.55rem,2.85vw,2.55rem); letter-spacing:.035em; }
+    html[lang="en-GB"] .welcome-title { letter-spacing:.035em; }
 
     @media (min-width:1080px) {
       .nav-links { gap:clamp(.65rem, calc(5vw - 2.7rem), 1rem); }
@@ -2246,7 +2282,6 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .welcome-section::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(28,43,61,.08) 20%,rgba(28,43,61,.82) 88%); }
       .welcome-content { width:min(100%,520px); margin:0 auto; text-align:left; }
       .welcome-title { font-size:clamp(1.65rem,7.4vw,2.15rem); }
-      html[lang="en-GB"] .welcome-title { font-size:clamp(1.45rem,5.8vw,1.85rem); }
       .welcome-message { margin:0; }
       .timeline-section { background-attachment:scroll; }
       .gifts-grid { grid-template-columns:1fr; max-width:560px; gap:3rem; }
@@ -2263,8 +2298,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       .language-button { min-height:30px; padding:.25rem .45rem; font-size:.68rem; }
       .welcome-section { min-height:510px; padding:3rem 1.25rem 2.5rem; align-items:flex-end; background-position:91% center; }
       .welcome-content { margin:0; }
-      .welcome-title { font-size:clamp(1.5rem,6.6vw,1.8rem); }
-      html[lang="en-GB"] .welcome-title { font-size:clamp(1.32rem,5.7vw,1.65rem); letter-spacing:.025em; }
+      .welcome-title { font-size:clamp(1.375rem,6.6vw,1.8rem); }
       .gifts-section { padding-inline:.75rem; }
       .gifts-grid { gap:2.25rem; }
       .gift-card p, .gift-card li { font-size:.84rem !important; line-height:1.45 !important; }
@@ -2475,8 +2509,8 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
   <!-- 2. BOAS-VINDAS -->
   <section class="welcome-section" aria-label="Boas-vindas de Levi e Nikki">
     <div class="welcome-content">
-      <h2 class="welcome-title"><span class="welcome-title-line">Sejam bem-vindos</span><span class="welcome-title-line">ao nosso site!</span></h2>
-      <p class="welcome-message">A melhor forma de compartilhar esse momento com vocês é vivendo juntos esse sonho!</p>
+      <h2 class="welcome-title"><span class="welcome-title-line">Sejam bem-vindos</span> <span class="welcome-title-line">ao nosso site!</span></h2>
+      <p class="welcome-message">Tem gente vindo de perto e gente atravessando o oceano. Que alegria reunir todo mundo!</p>
     </div>
   </section>
 
@@ -2490,7 +2524,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         </svg>
       </div>
       <h2 class="section-title">Contagem Regressiva</h2>
-      <p class="section-subtitle">Cada segundo nos aproxima do momento mais esperado de nossas vidas</p>
+      <p class="section-subtitle">A gente se vê no dia 2 de abril de 2027!</p>
 
       <div class="countdown-grid" id="weddingCountdown" role="timer" aria-live="polite">
         <div class="countdown-card">
@@ -2521,15 +2555,15 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1l2.1-2.1M17 7l2.1-2.1" stroke="#F4B400" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
     </div>
-    <h2 class="section-title">Nossa História</h2>
-    <p class="section-subtitle">Os passos que o amor traçou através dos oceanos até nos unir para sempre</p>
+    <h2 class="section-title">A história de Levi e Nikki</h2>
+    <p class="section-subtitle">Tudo começou em São Paulo, quase dois anos antes do primeiro encontro.</p>
 
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge">Outubro de 2022 · São Paulo</span>
-          <p class="timeline-text">Levi recebe os pais de Nikki em casa durante a conferência Four12.</p>
+          <p class="timeline-text">Levi e Nikki ainda não se conheciam. Os pais dela vieram a São Paulo para a conferência da Four12 e ficaram hospedados na casa dele.</p>
         </div>
         <div class="timeline-media">
           <div class="polaroid timeline-polaroid rot-left-1">
@@ -2545,14 +2579,14 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node" style="border-color: var(--color-blue); box-shadow: 0 0 0 4px rgba(112, 153, 189, 0.3);"></div>
         <div class="timeline-content" style="border-color: var(--color-blue);">
           <span class="timeline-badge badge-blue">Julho de 2024 · Ilha de Man</span>
-          <p class="timeline-text">Levi e Nikki se conhecem na conferência Four12 e continuam em contato depois que ele volta ao Brasil.</p>
+          <p class="timeline-text">Os dois se conheceram em outra conferência da Four12, dessa vez na Ilha de Man. Mesmo depois que Levi voltou ao Brasil, eles continuaram se falando.</p>
         </div>
         <div class="timeline-media">
           <div class="polaroid timeline-polaroid rot-right-1">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-item-02.jpg" alt="Levi e Nikki com amigos durante a conferência na Ilha de Man" class="polaroid-img-real" loading="lazy">
             </div>
-            <div class="polaroid-caption">Nosso primeiro encontro</div>
+            <div class="polaroid-caption">O primeiro encontro</div>
           </div>
         </div>
       </div>
@@ -2561,7 +2595,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge badge-yellow">Julho de 2025</span>
-          <p class="timeline-text">De volta à Ilha de Man, eles passam duas semanas entre a conferência, passeios e encontros com amigos. A amizade começa a virar algo a mais.</p>
+          <p class="timeline-text">Um ano depois, Levi voltou à Ilha de Man, onde Nikki já morava. Nos dez dias que ele passou por lá, os dois estavam sempre com a turma de amigos. Entre a conferência e os passeios, foram ficando cada vez mais próximos.</p>
         </div>
         <div class="timeline-media timeline-media--collection">
           <div class="polaroid timeline-polaroid rot-left-2">
@@ -2574,7 +2608,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-item-03-b.jpg" alt="Levi e Nikki sentados juntos à beira-mar" class="polaroid-img-real" loading="lazy">
             </div>
-            <div class="polaroid-caption">Algo a mais no ar</div>
+            <div class="polaroid-caption">Mais que amigos?</div>
           </div>
         </div>
       </div>
@@ -2583,7 +2617,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge">Julho a outubro de 2025</span>
-          <p class="timeline-text">Na despedida no aeroporto, eles decidem continuar em contato. As conversas diárias à distância levam a uma nova viagem em dezembro.</p>
+          <p class="timeline-text">No dia da volta, Nikki levou Levi ao aeroporto. Na despedida, ele perguntou se ela também sentia que a amizade dos dois estava virando algo mais. A partir daí, passaram a conversar todos os dias e combinaram de se rever em dezembro.</p>
         </div>
       </div>
 
@@ -2591,20 +2625,20 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node" style="border-color: var(--color-rose); box-shadow: 0 0 0 4px rgba(231, 166, 163, 0.35);"></div>
         <div class="timeline-content" style="border-color: var(--color-rose);">
           <span class="timeline-badge">24 de dezembro de 2025</span>
-          <p class="timeline-text">Levi passa dezembro na Ilha de Man e pede Nikki em namoro na véspera de Natal.</p>
+          <p class="timeline-text">Levi voltou à ilha para passar dezembro com Nikki. Na véspera de Natal, ele a pediu em namoro.</p>
         </div>
         <div class="timeline-media timeline-media--collection">
           <div class="polaroid timeline-polaroid rot-right-2">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-item-04-a.jpg" alt="Levi e Nikki juntos em uma fotografia instantânea" class="polaroid-img-real" loading="lazy">
             </div>
-            <div class="polaroid-caption">Certeza no coração</div>
+            <div class="polaroid-caption">O pedido de namoro</div>
           </div>
           <div class="polaroid timeline-polaroid rot-left-1">
             <div class="polaroid-img-wrapper">
               <img src="assets/timeline-item-04-b.jpg" alt="Levi e Nikki juntos durante o Natal" class="polaroid-img-real" loading="lazy">
             </div>
-            <div class="polaroid-caption">Nosso dezembro</div>
+            <div class="polaroid-caption">Dezembro na ilha</div>
           </div>
         </div>
       </div>
@@ -2613,7 +2647,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge">Abril de 2026 · São Paulo</span>
-          <p class="timeline-text">Nikki visita São Paulo, conhece a família de Levi e os dois começam a conversar sobre um futuro juntos.</p>
+          <p class="timeline-text">Em São Paulo, Nikki conheceu a família de Levi. Foi nessa viagem que os dois começaram a fazer planos para o futuro.</p>
         </div>
         <div class="timeline-media">
           <div class="polaroid timeline-polaroid rot-left-1">
@@ -2628,7 +2662,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge">Agosto de 2026 · São Paulo</span>
-          <p class="timeline-text">Nikki volta a São Paulo e os dois aproveitam parte das férias juntos no Brasil.</p>
+          <p class="timeline-text">Nikki voltou ao Brasil para passar parte das férias com Levi em São Paulo.</p>
         </div>
         <div class="timeline-media">
           <div class="polaroid timeline-polaroid rot-left-1">
@@ -2643,7 +2677,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge">17 de agosto de 2026 · Inglaterra</span>
-          <p class="timeline-text">Eles viajam à Inglaterra para visitar o irmão de Nikki e a esposa dele e celebrar o aniversário de Levi.</p>
+          <p class="timeline-text">Os dois comemoraram o aniversário de Levi com Adam e Julie.</p>
         </div>
         <div class="timeline-media">
           <div class="polaroid timeline-polaroid rot-left-1">
@@ -2658,7 +2692,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge badge-yellow">21 a 30 de agosto de 2026 · Ilha de Man</span>
-          <p class="timeline-text">Em Peel, na Ilha de Man, Levi pede Nikki em casamento. Ela diz sim!</p>
+          <p class="timeline-text">Em Peel, na Ilha de Man, Levi fez o pedido de casamento. Nikki disse sim!</p>
         </div>
         <div class="timeline-media timeline-media--collection">
           <div class="polaroid timeline-polaroid rot-left-1">
@@ -2680,7 +2714,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="timeline-node"></div>
         <div class="timeline-content">
           <span class="timeline-badge">Novembro de 2026 · Ilha de Man</span>
-          <p class="timeline-text">Levi e Nikki se casam no civil na ilha onde se conheceram.</p>
+          <p class="timeline-text">Levi e Nikki se casaram no civil na mesma ilha onde se conheceram.</p>
         </div>
         <div class="timeline-media">
           <div class="polaroid timeline-polaroid rot-left-1">
@@ -2694,7 +2728,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     </div>
 
     <div class="timeline-note">
-      "Criamos este site para reunir todas as informações importantes sobre o nosso dia, especialmente para quem estará viajando de longe."
+      Agora é hora de celebrar com a família e os amigos no Brasil! Levi e Nikki reuniram aqui os detalhes do casamento e algumas dicas para quem vem de longe.
     </div>
   </section>
 
@@ -2703,7 +2737,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     <div class="shell-container">
       <div class="sunflower-divider" aria-hidden="true"></div>
       <h2 class="section-title">Galeria de Lembranças</h2>
-      <p class="section-subtitle">Memórias ao lado das pessoas queridas que fazem parte da nossa história</p>
+      <p class="section-subtitle">Vocês também fazem parte dessa história. Quem lembra desses dias?</p>
 
       <div class="gallery-controls" aria-label="Navegação da galeria">
         <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Foto anterior">
@@ -2711,7 +2745,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <path d="m15 5-7 7 7 7"/>
       </svg>
     </button>
-        <span>Deslize para ver mais</span>
+        <span>Deslize para ver mais fotos</span>
         <button type="button" class="gallery-arrow" id="galleryNext" aria-label="Próxima foto">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="m9 5 7 7-7 7"/>
@@ -2792,11 +2826,16 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     </div>
     <h2 class="section-title">Presentes</h2>
     <p class="section-subtitle">
-      A presença de vocês é o nosso maior presente. Se também quiserem nos presentear, vocês podem contribuir via Pix com o começo da nossa vida a dois.
+      O melhor presente é ter vocês com a gente nesse dia. Estamos montando nossa casa aos poucos, da cama às xícaras de café. Se quiserem nos ajudar, qualquer contribuição será muito bem-vinda.
     </p>
 
     <div class="gifts-grid">
-      <!-- Levi · Pix (Brasil) -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="gift-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </symbol>
+      </svg>
       <div class="gift-person">
         <div class="gift-portrait">
         <span class="gift-speech">10 conto</span>
@@ -2805,35 +2844,68 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         <div class="gift-portrait gift-portrait--nikki">
           <img class="gift-character" src="assets/nikki-contribuicao-v3.png" alt="" loading="lazy">
         </div>
-        <div class="gift-card gift-card--levi">
+        <div class="gift-card gift-card--levi" lang="pt-BR">
         <div class="gift-header">
           <span class="gift-flag" aria-hidden="true">🇧🇷</span>
           <div>
             <h3 class="gift-title">Levi · Pix (Brasil)</h3>
-            <span style="font-size:0.85rem; color:var(--text-muted);">Transferência instantânea em Reais (R$)</span>
+            <span class="gift-currency">Transferência em reais (R$)</span>
           </div>
         </div>
 
-        <p style="color:#4B443E; font-size:0.95rem; margin-bottom: 1.5rem;">
-          Você pode transferir diretamente usando a chave Pix abaixo:
+        <p class="gift-intro">
+          Copie a chave e cole no aplicativo do seu banco.
         </p>
 
-        <div class="pix-box">
+        <dl class="gift-details pix-box">
           <div>
-            <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:600; display:block; margin-bottom:2px;">Chave Pix (Celular)</span>
-            <span class="pix-key" id="pixValue">11933157405</span>
+            <dt>Chave Pix (celular)</dt>
+            <dd>
+              <span class="pix-key" id="pixValue">11933157405</span>
+              <button type="button" class="btn-copy" id="copyPixBtn" aria-label="Copiar chave Pix" title="Copiar chave Pix"
+                      data-copy-target="pixValue" data-copy-success="Chave Pix copiada.">
+                <svg aria-hidden="true"><use href="#gift-copy-icon"></use></svg>
+              </button>
+            </dd>
           </div>
-          <button class="btn-copy" id="copyPixBtn" aria-label="Copiar chave Pix">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span id="copyBtnText">Copiar</span>
-          </button>
-        </div>
-        <p style="font-size:0.8rem; color:#786E65; margin-top:0.85rem; margin-bottom:0;">
-          * Confirme o nome do titular (Levi) antes de enviar.
+        </dl>
+        <p class="gift-note">
+          Confira se a chave está em nome do Levi antes de enviar o Pix.
         </p>
+        </div>
+
+        <div class="gift-card gift-card--nikki" lang="en-GB">
+          <div class="gift-header">
+            <span class="gift-flag" aria-hidden="true">🇮🇲</span>
+            <div>
+              <h3 class="gift-title">Nikki · Isle of Man</h3>
+              <span class="gift-currency">Pounds sterling (£)</span>
+            </div>
+          </div>
+          <!-- Exemplo sem ação de pagamento até a Nikki confirmar o serviço e o ID. -->
+          <dl class="gift-details">
+            <div>
+              <dt>Name</dt>
+              <dd>
+                <span id="nikkiName">Nicola Jane Wood</span>
+                <button type="button" class="btn-copy" aria-label="Copy name" title="Copy name"
+                        data-copy-target="nikkiName" data-copy-success="Name copied.">
+                  <svg aria-hidden="true"><use href="#gift-copy-icon"></use></svg>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Payment ID</dt>
+              <dd>
+                <span id="nikkiPaymentId">DEMO-XXXX</span>
+                <button type="button" class="btn-copy" aria-label="Copy payment ID" title="Copy payment ID" aria-describedby="giftExampleNote"
+                        data-copy-target="nikkiPaymentId" data-copy-success="Example ID copied. Don’t use it to send money.">
+                  <svg aria-hidden="true"><use href="#gift-copy-icon"></use></svg>
+                </button>
+              </dd>
+            </div>
+          </dl>
+          <p class="gift-note" id="giftExampleNote"><strong>Example ID only.</strong> Please get in touch with Nikki for her payment details.</p>
         </div>
       </div>
 
@@ -2867,7 +2939,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
           <div class="schedule-time">14h</div>
           <div class="schedule-label">Chegada dos convidados</div>
           <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.75rem; margin-bottom:0;">
-            Recepção com welcome drink e boas-vindas
+            Vamos receber vocês com um drinque de boas-vindas.
           </p>
         </div>
 
@@ -2880,7 +2952,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
           <div class="schedule-time" style="color:var(--color-blue-dark);">14h30</div>
           <div class="schedule-label" style="font-weight:600; color:var(--color-blue-deep);">Cerimônia</div>
           <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.75rem; margin-bottom:0;">
-            Início pontual da celebração do matrimônio
+            A cerimônia começa às 14h30 em ponto.
           </p>
         </div>
       </div>
@@ -2892,7 +2964,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
     <div class="venue-inner">
       <div class="sunflower-divider" aria-hidden="true"></div>
       <h2 class="section-title">O Espaço</h2>
-      <p class="section-subtitle">Um refúgio rodeado de verde para abençoar a nossa união</p>
+      <p class="section-subtitle">Um pedacinho da Ilha de Man aqui no Brasil.</p>
 
       <div class="venue-gallery" aria-label="Fotos do Espaço Nova Carpe Diem">
         <img class="venue-gallery-main" src="assets/espaco-novo-01.jpeg" alt="Cerimônia ao ar livre entre as árvores do Espaço Nova Carpe Diem" loading="lazy">
@@ -2909,9 +2981,9 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           Rua do Moinho, 330 — Jardim Branca Flor, Itapecerica da Serra — SP
         </p>
-        <p>Escolhemos o Espaço Nova Carpe Diem porque as árvores, o verde e a tranquilidade lembram muito o lugar onde a Nikki mora. Celebrar aqui é uma forma de trazer um pedacinho de lá para o nosso casamento no Brasil.</p>
+        <p>As árvores e o sossego desse lugar lembram muito a Ilha de Man, onde a Nikki mora. Mas o que mais encantou a gente foi ver, em cada detalhe, a beleza da criação de Deus.</p>
         <blockquote class="verse-quote">“Pois desde a criação do mundo os atributos invisíveis de Deus, seu eterno poder e sua natureza divina, têm sido claramente vistos, sendo compreendidos por meio das coisas criadas...” <span>Romanos 1:20</span></blockquote>
-        <p>É nesse lugar, cercados pela criação de Deus e pelas pessoas que amamos, que queremos agradecer pela nossa história, fazer nossos votos e começar nossa vida a dois. 🤍</p>
+        <p>Foi por isso que escolhemos esse cantinho pra trocar nossos votos e agradecer a Deus, junto com vocês, por tudo o que já vivemos. 🤍</p>
       </article>
     </div>
 
@@ -2927,58 +2999,58 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
   <section id="sao-paulo" class="visit-section" aria-labelledby="visit-title">
     <div class="shell-container">
       <h2 id="visit-title" class="section-title">Explore São Paulo</h2>
-      <p class="section-subtitle">Vai ficar mais uns dias por aqui? Separamos sete lugares para você conhecer antes ou depois da festa.</p>
+      <p class="section-subtitle">Vai ficar uns dias a mais em São Paulo? Separamos sete lugares pra conhecer antes ou depois do casamento.</p>
 
       <div class="visit-grid">
         <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Beco+do+Batman%2C+Vila+Madalena%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Beco do Batman no Google Maps">
           <img src="assets/sao-paulo/beco-do-batman.webp" alt="" loading="lazy" decoding="async" style="object-position:40% 50%">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           <h3>Beco do Batman</h3>
-          <p>Passeie entre os grafites da Vila Madalena e pare para um café.</p>
+          <p>Depois de ver os grafites, vale parar pra tomar um café na Vila Madalena.</p>
         </a>
         <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Paulista%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Avenida Paulista no Google Maps">
           <img src="assets/sao-paulo/paulista.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           <h3>Avenida Paulista</h3>
-          <p>Vá a pé de uma livraria a outra e faça uma pausa no Parque Trianon.</p>
+          <p>Entre uma livraria e outra, faça uma pausa na sombra das árvores do Parque Trianon.</p>
         </a>
         <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=MASP%2C+Avenida+Paulista%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="MASP no Google Maps">
           <img src="assets/sao-paulo/masp.jpg" alt="" loading="lazy" decoding="async" style="object-position:35% 50%">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           <h3>MASP</h3>
-          <p>Passe pelo vão livre sob as vigas vermelhas e suba para ver o acervo.</p>
+          <p>Passe pelo vão livre e suba para conhecer as exposições do museu.</p>
         </a>
         <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Parque+Ibirapuera%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Parque Ibirapuera no Google Maps">
           <img src="assets/sao-paulo/ibirapuera.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 43%">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           <h3>Parque Ibirapuera</h3>
-          <p>Leve uma canga e faça um piquenique à beira do lago.</p>
+          <p>Que tal uma caminhada pelo parque e um piquenique à beira do lago?</p>
         </a>
         <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+da+Liberdade%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Liberdade no Google Maps">
           <img src="assets/sao-paulo/liberdade.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           <h3>Liberdade</h3>
-          <p>Siga as lanternas da Galvão Bueno até encontrar seu próximo lámen.</p>
+          <p>Siga as lanternas vermelhas da Rua Galvão Bueno e pare pra comer um lámen.</p>
         </a>
         <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Pinacoteca+Luz%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Pinacoteca Luz no Google Maps">
           <img src="assets/sao-paulo/pinacoteca.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           <h3>Pinacoteca Luz</h3>
-          <p>Descubra a arte brasileira e passeie pelo Jardim da Luz ao lado.</p>
+          <p>Depois de conhecer o acervo de arte brasileira, dê uma volta pelo Jardim da Luz, logo ao lado.</p>
         </a>
         <a class="visit-place" href="https://www.google.com/maps/search/?api=1&amp;query=Bourbon+Shopping+S%C3%A3o+Paulo%2C+Rua+Palestra+It%C3%A1lia%2C+500%2C+S%C3%A3o+Paulo%2C+Brasil" target="_blank" rel="noopener noreferrer" aria-label="Bourbon Shopping São Paulo no Google Maps">
           <img src="assets/sao-paulo/bourbon.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 15%">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           <h3>Bourbon Shopping São Paulo</h3>
-          <p>Um bom ponto de encontro para almoçar e fazer compras.</p>
+          <p>Um bom lugar pra encontrar os amigos, almoçar e fazer compras.</p>
         </a>
       </div>
-      <div class="visit-meta">Toque nas fotos para abrir o mapa. Confira os horários antes de sair.</div>
+      <div class="visit-meta">Toque em uma foto para abrir o mapa. Vale conferir os horários antes de sair.</div>
       <aside class="visit-transport" aria-labelledby="visit-transport-title">
         <img src="assets/sao-paulo/uber.svg" alt="Uber" width="88" height="31" loading="lazy">
         <div>
           <h3 id="visit-transport-title">Como se locomover</h3>
-          <p>Do aeroporto ao primeiro passeio, o Uber é uma opção prática. Vale baixar o app antes de viajar. Na hora de embarcar, confira a placa, o modelo do carro e a foto do motorista.</p>
+          <p>Se for usar o Uber, baixe o aplicativo antes de viajar. Assim, você já pode pedir um carro no aeroporto. Antes de entrar, confira a placa, o modelo do carro e a foto do motorista.</p>
         </div>
         <a id="uber-download" href="https://www.uber.com/br/pt-br/download/" target="_blank" rel="noopener noreferrer">Baixar o Uber <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </aside>
@@ -2988,7 +3060,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
   <section id="recados" class="guest-form-section" aria-labelledby="guest-form-title">
     <div class="shell-container">
       <h2 id="guest-form-title" class="section-title">Deixe seu recado</h2>
-      <p class="section-subtitle">Vamos adorar ler sua mensagem! Se tiver alguma alergia ou restrição alimentar, conte pra gente por aqui.</p>
+      <p class="section-subtitle">Pode ser uma lembrança, um conselho ou só um oi. A gente vai adorar ler seu recado! Se tiver alguma alergia ou restrição alimentar, avise por aqui também.</p>
       <div class="guest-embed" data-state="loading">
         <div class="guest-loading" role="status">Carregando formulário…</div>
         <div class="guest-unavailable">
@@ -3004,7 +3076,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
   <section id="playlist" class="playlist-section" aria-labelledby="playlist-title">
     <div class="shell-container">
       <h2 id="playlist-title" class="section-title">Playlist da festa</h2>
-      <p class="section-subtitle">Qual música vai tirar você da cadeira? Peça o convite pra gente e adicione a sua no Spotify.</p>
+      <p class="section-subtitle">Que música vai colocar todo mundo na pista? Peça o link pra gente e adicione a sua favorita à playlist do Spotify.</p>
       <iframe class="guest-playlist" data-testid="embed-iframe" title="Playlist do casamento no Spotify"
         src="https://open.spotify.com/embed/playlist/44nKA3YDnVJkuw16FwHOhG?utm_source=generator&amp;si=35af978543504ca6"
         width="100%" height="352" allowfullscreen loading="lazy"
@@ -3016,7 +3088,7 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
   <footer class="wedding-footer">
     <div class="footer-content">
       <p class="footer-text">
-        "Estamos contando os dias para celebrar, comer, beber, dançar, cantar e criar memórias incríveis ao lado de vocês."
+        Estamos contando os dias pra abraçar cada um de vocês e dançar até o fim da festa. Até abril!
       </p>
 
       <div class="footer-flags">
@@ -3047,97 +3119,91 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       const englishText = new Map(Object.entries({
         'Início': 'Home',
         'Contagem': 'Countdown',
-        'História': 'Our Story',
+        'História': 'Story',
         'Galeria': 'Gallery',
         'Contribuições': 'Contributions',
         'Presentes': 'Gifts',
         'O Grande Dia': 'The Big Day',
         'O Espaço': 'The Venue',
-        "Vai ficar mais uns dias por aqui? Separamos sete lugares para você conhecer antes ou depois da festa.": "Staying a little longer? Here are seven places to explore before or after the wedding.",
-        "Passeie entre os grafites da Vila Madalena e pare para um café.": "Wander through Vila Madalena’s colourful murals, then stop for coffee.",
-        "Vá a pé de uma livraria a outra e faça uma pausa no Parque Trianon.": "Browse the bookshops on foot and take a break in Trianon Park.",
-        "Passe pelo vão livre sob as vigas vermelhas e suba para ver o acervo.": "Walk under the red beams, then head upstairs to see the art collection.",
-        "Leve uma canga e faça um piquenique à beira do lago.": "Pack a picnic and find a quiet spot by the lake.",
-        "Siga as lanternas da Galvão Bueno até encontrar seu próximo lámen.": "Follow the lanterns along Galvão Bueno for a bowl of ramen.",
-        "Descubra a arte brasileira e passeie pelo Jardim da Luz ao lado.": "Discover Brazilian art and stroll through Jardim da Luz next door.",
-        "Um bom ponto de encontro para almoçar e fazer compras.": "Meet up with friends for lunch and a little shopping.",
-        "Toque nas fotos para abrir o mapa. Confira os horários antes de sair.": "Tap a photo to open the map. Check opening times before you go.",
+        "Vai ficar uns dias a mais em São Paulo? Separamos sete lugares pra conhecer antes ou depois do casamento.": "Spending a few extra days in São Paulo? Here are seven places to visit before or after the wedding.",
+        "Depois de ver os grafites, vale parar pra tomar um café na Vila Madalena.": "Take a stroll past the colourful street art, then stop for a coffee in Vila Madalena.",
+        "Entre uma livraria e outra, faça uma pausa na sombra das árvores do Parque Trianon.": "Browse the bookshops, then take a break in the shade at Trianon Park.",
+        "Passe pelo vão livre e suba para conhecer as exposições do museu.": "Walk beneath the museum’s red beams, then head upstairs to see the exhibitions.",
+        "Que tal uma caminhada pelo parque e um piquenique à beira do lago?": "Go for a walk around the park and find a spot by the lake for a picnic.",
+        "Siga as lanternas vermelhas da Rua Galvão Bueno e pare pra comer um lámen.": "Follow the red lanterns along Rua Galvão Bueno and stop for a bowl of ramen.",
+        "Depois de conhecer o acervo de arte brasileira, dê uma volta pelo Jardim da Luz, logo ao lado.": "Explore the collection of Brazilian art, then wander through Jardim da Luz next door.",
+        "Um bom lugar pra encontrar os amigos, almoçar e fazer compras.": "A good spot to meet friends for lunch and do a bit of shopping.",
+        "Toque em uma foto para abrir o mapa. Vale conferir os horários antes de sair.": "Select a photo to open the map. It’s worth checking opening times before you set off.",
         "Como se locomover": "Getting around",
-        "Do aeroporto ao primeiro passeio, o Uber é uma opção prática. Vale baixar o app antes de viajar. Na hora de embarcar, confira a placa, o modelo do carro e a foto do motorista.": "From the airport to your first day out, Uber is a handy way to get around. Download the app before you travel and check the number plate, car model and driver’s photo before getting in.",
+        "Se for usar o Uber, baixe o aplicativo antes de viajar. Assim, você já pode pedir um carro no aeroporto. Antes de entrar, confira a placa, o modelo do carro e a foto do motorista.": "Download the Uber app before you travel and you’ll be able to book a car when you land. Before you get in, check the number plate, car model and driver’s photo against the details in the app.",
         "Baixar o Uber": "Download Uber",
         "Deixe seu recado": "Leave us a message",
-        "Vamos adorar ler sua mensagem! Se tiver alguma alergia ou restrição alimentar, conte pra gente por aqui.": "We’d love to hear from you! You can also tell us about any food allergies or dietary requirements here.",
-        "Carregando formulário…": "Loading form…",
+        "Pode ser uma lembrança, um conselho ou só um oi. A gente vai adorar ler seu recado! Se tiver alguma alergia ou restrição alimentar, avise por aqui também.": "Share a favourite memory, give us a bit of advice or just say hello. We’d love to hear from you! You can also let us know about any food allergies or dietary requirements here.",
+        "Carregando formulário…": "Loading the form…",
         "Não conseguimos carregar o formulário.": "We couldn’t load the form.",
         "Tentar novamente": "Try again",
         "Playlist da festa": "Wedding playlist",
-        "Qual música vai tirar você da cadeira? Peça o convite pra gente e adicione a sua no Spotify.": "What song will get you on the dance floor? Ask us for an invite to add it on Spotify.",
-        'Sejam bem-vindos': 'Welcome',
-        'ao nosso site!': 'to our wedding website!',
-        'A melhor forma de compartilhar esse momento com vocês é vivendo juntos esse sonho!': 'The best way to share this moment with you is to live this dream together!',
+        "Que música vai colocar todo mundo na pista? Peça o link pra gente e adicione a sua favorita à playlist do Spotify.": "Which song always gets you on the dance floor? Ask us for the Spotify link and add it to our wedding playlist.",
+        'Sejam bem-vindos': 'Welcome to our',
+        'ao nosso site!': 'wedding website!',
+        'Tem gente vindo de perto e gente atravessando o oceano. Que alegria reunir todo mundo!': 'Whether you’re coming from down the road or across the ocean, we can’t wait to see you all!',
         'Contagem Regressiva': 'Countdown',
-        'Cada segundo nos aproxima do momento mais esperado de nossas vidas': 'Every second brings us closer to the most anticipated moment of our lives',
+        'A gente se vê no dia 2 de abril de 2027!': 'See you on 2 April 2027!',
         'Dias': 'Days',
         'Horas': 'Hours',
         'Minutos': 'Minutes',
         'Segundos': 'Seconds',
         "Outubro de 2022 · São Paulo": "October 2022 · São Paulo",
-        "Levi recebe os pais de Nikki em casa durante a conferência Four12.": "Levi hosts Nikki’s parents during the Four12 conference.",
+        "Levi e Nikki ainda não se conheciam. Os pais dela vieram a São Paulo para a conferência da Four12 e ficaram hospedados na casa dele.": "Levi and Nikki hadn’t met yet. Her parents stayed with Levi when they came to São Paulo for the Four12 conference.",
         "Julho de 2024 · Ilha de Man": "July 2024 · Isle of Man",
-        "Levi e Nikki se conhecem na conferência Four12 e continuam em contato depois que ele volta ao Brasil.": "Levi and Nikki meet at the Four12 conference and stay in touch after he returns to Brazil.",
+        "Os dois se conheceram em outra conferência da Four12, dessa vez na Ilha de Man. Mesmo depois que Levi voltou ao Brasil, eles continuaram se falando.": "They met at another Four12 conference, this time on the Isle of Man. They kept in touch after Levi returned to Brazil.",
         "Julho de 2025": "July 2025",
-        "De volta à Ilha de Man, eles passam duas semanas entre a conferência, passeios e encontros com amigos. A amizade começa a virar algo a mais.": "Back on the Isle of Man, they spend two weeks at the conference, exploring the island and seeing friends. Their friendship starts to become something more.",
+        "Um ano depois, Levi voltou à Ilha de Man, onde Nikki já morava. Nos dez dias que ele passou por lá, os dois estavam sempre com a turma de amigos. Entre a conferência e os passeios, foram ficando cada vez mais próximos.": "A year later, Levi spent ten days on the Isle of Man, where Nikki was already living. They were always with their group of friends, both at the conference and on days out around the island. That’s when they grew closer.",
         "Julho a outubro de 2025": "July to October 2025",
-        "Na despedida no aeroporto, eles decidem continuar em contato. As conversas diárias à distância levam a uma nova viagem em dezembro.": "At the airport, they decide to keep in touch. Daily conversations from afar lead to another visit in December.",
+        "No dia da volta, Nikki levou Levi ao aeroporto. Na despedida, ele perguntou se ela também sentia que a amizade dos dois estava virando algo mais. A partir daí, passaram a conversar todos os dias e combinaram de se rever em dezembro.": "Nikki drove Levi to the airport for his flight home. As they said goodbye, he asked if she felt their friendship was turning into something more. From then on, they spoke every day and made plans to see each other again in December.",
         "24 de dezembro de 2025": "24 December 2025",
-        "Levi passa dezembro na Ilha de Man e pede Nikki em namoro na véspera de Natal.": "Levi spends December on the Isle of Man and asks Nikki to be his girlfriend on Christmas Eve.",
+        "Levi voltou à ilha para passar dezembro com Nikki. Na véspera de Natal, ele a pediu em namoro.": "Levi returned to the island to spend December with Nikki. On Christmas Eve, he asked her to be his girlfriend.",
         "Abril de 2026 · São Paulo": "April 2026 · São Paulo",
-        "Nikki visita São Paulo, conhece a família de Levi e os dois começam a conversar sobre um futuro juntos.": "Nikki visits São Paulo, meets Levi’s family and they begin talking about a future together.",
+        "Em São Paulo, Nikki conheceu a família de Levi. Foi nessa viagem que os dois começaram a fazer planos para o futuro.": "Nikki met Levi’s family in São Paulo. It was on this trip that they began making plans for their future together.",
         "Agosto de 2026 · São Paulo": "August 2026 · São Paulo",
-        "Nikki volta a São Paulo e os dois aproveitam parte das férias juntos no Brasil.": "Nikki returns to São Paulo and they spend part of the school holidays together in Brazil.",
+        "Nikki voltou ao Brasil para passar parte das férias com Levi em São Paulo.": "Nikki came back to Brazil to spend part of the school holidays with Levi in São Paulo.",
         "17 de agosto de 2026 · Inglaterra": "17 August 2026 · England",
-        "Eles viajam à Inglaterra para visitar o irmão de Nikki e a esposa dele e celebrar o aniversário de Levi.": "They travel to England to visit Nikki’s brother and his wife and celebrate Levi’s birthday.",
+        "Os dois comemoraram o aniversário de Levi com Adam e Julie.": "They celebrated Levi’s birthday with Adam and Julie.",
         "21 a 30 de agosto de 2026 · Ilha de Man": "21 to 30 August 2026 · Isle of Man",
-        "Em Peel, na Ilha de Man, Levi pede Nikki em casamento. Ela diz sim!": "In Peel on the Isle of Man, Levi asks Nikki to marry him. She says yes!",
+        "Em Peel, na Ilha de Man, Levi fez o pedido de casamento. Nikki disse sim!": "Levi proposed in Peel on the Isle of Man. Nikki said yes!",
         "Novembro de 2026 · Ilha de Man": "November 2026 · Isle of Man",
-        "Levi e Nikki se casam no civil na ilha onde se conheceram.": "Levi and Nikki have their civil wedding on the island where they first met.",
-        'Nossa História': 'Our Story',
-        'Os passos que o amor traçou através dos oceanos até nos unir para sempre': 'The journey love traced across the oceans to bring us together forever',
+        "Levi e Nikki se casaram no civil na mesma ilha onde se conheceram.": "Levi and Nikki had their civil wedding on the same island where they first met.",
+        'A história de Levi e Nikki': 'Levi and Nikki’s story',
+        'Tudo começou em São Paulo, quase dois anos antes do primeiro encontro.': 'It all began in São Paulo, almost two years before they met.',
         'O começo de tudo': 'Where it all began',
-        'Nosso primeiro encontro': 'Our first meeting',
+        'O primeiro encontro': 'The day they met',
         'De volta à conferência': 'Back at the conference',
-        'Algo a mais no ar': 'Something more in the air',
-        'Certeza no coração': 'Certainty in our hearts',
-        'Nosso dezembro': 'Our December',
+        'Mais que amigos?': 'More than friends?',
+        'O pedido de namoro': 'The day they became a couple',
+        'Dezembro na ilha': 'December on the island',
         'O grande pedido': 'The proposal',
         'Noivos!': 'Engaged!',
-        '"Criamos este site para reunir todas as informações importantes sobre o nosso dia, especialmente para quem estará viajando de longe."': '“We created this website to gather all the important information about our day, especially for those travelling from afar.”',
-        'Galeria de Lembranças': 'Gallery of Memories',
-        'Memórias ao lado das pessoas queridas que fazem parte da nossa história': 'Memories with the loved ones who are part of our story',
-        'Deslize para ver mais': 'Swipe to see more',
-        'A presença de vocês é o nosso maior presente. Se também quiserem nos presentear, vocês podem contribuir via Pix com o começo da nossa vida a dois.': 'Your presence is the greatest gift we could receive. If you would also like to give us a present, you can contribute via Pix as we begin our life together.',
-        'Levi · Pix (Brasil)': 'Levi · Pix (Brazil)',
-        'Transferência instantânea em Reais (R$)': 'Instant transfer in Brazilian reais (R$)',
-        'Você pode transferir diretamente usando a chave Pix abaixo:': 'You can transfer directly using the Pix key below:',
-        'Chave Pix (Celular)': 'Pix key (Mobile number)',
-        'Copiar': 'Copy',
-        '* Confirme o nome do titular (Levi) antes de enviar.': '* Please confirm the account holder’s name (Levi) before sending.',
+        'Agora é hora de celebrar com a família e os amigos no Brasil! Levi e Nikki reuniram aqui os detalhes do casamento e algumas dicas para quem vem de longe.': 'Now it’s time to celebrate with family and friends in Brazil! Levi and Nikki have put together the wedding details and a few tips for guests travelling from afar.',
+        'Galeria de Lembranças': 'Photo gallery',
+        'Vocês também fazem parte dessa história. Quem lembra desses dias?': 'Here are a few of our favourite photos with family and friends. Can you spot yourself?',
+        'Deslize para ver mais fotos': 'Swipe to see more',
+        'O melhor presente é ter vocês com a gente nesse dia. Estamos montando nossa casa aos poucos, da cama às xícaras de café. Se quiserem nos ajudar, qualquer contribuição será muito bem-vinda.': 'Having you with us on our wedding day is the best present we could ask for. If you’d like to help us set up home together, we’d be grateful for any contribution towards the things we’ll need, from a bed to a couple of coffee mugs.',
         '2 de abril de 2027': '2 April 2027',
-        'Chegada dos convidados': 'Guest arrival',
-        'Recepção com welcome drink e boas-vindas': 'Welcome reception and drinks',
+        'Chegada dos convidados': 'Arrivals',
+        'Vamos receber vocês com um drinque de boas-vindas.': 'Join us for a welcome drink before the ceremony.',
         'Cerimônia': 'Ceremony',
-        'Início pontual da celebração do matrimônio': 'The wedding ceremony begins promptly',
-        '14h': '2:00 PM',
-        '14h30': '2:30 PM',
-        'Um refúgio rodeado de verde para abençoar a nossa união': 'A peaceful green setting in which to bless our union',
-        'Escolhemos o Espaço Nova Carpe Diem porque as árvores, o verde e a tranquilidade lembram muito o lugar onde a Nikki mora. Celebrar aqui é uma forma de trazer um pedacinho de lá para o nosso casamento no Brasil.': 'We chose Espaço Nova Carpe Diem because its trees, greenery and peaceful atmosphere remind us so much of where Nikki lives. Celebrating here brings a little piece of her home to our wedding in Brazil.',
+        'A cerimônia começa às 14h30 em ponto.': 'We’ll start at 2.30pm sharp.',
+        '14h': '2pm',
+        '14h30': '2.30pm',
+        'Um pedacinho da Ilha de Man aqui no Brasil.': 'A little bit of the Isle of Man here in Brazil.',
+        'As árvores e o sossego desse lugar lembram muito a Ilha de Man, onde a Nikki mora. Mas o que mais encantou a gente foi ver, em cada detalhe, a beleza da criação de Deus.': 'With its trees and quiet corners, this place reminds us of the Isle of Man, where Nikki lives. What we love most is seeing the beauty of God’s creation all around us.',
         '“Pois desde a criação do mundo os atributos invisíveis de Deus, seu eterno poder e sua natureza divina, têm sido claramente vistos, sendo compreendidos por meio das coisas criadas...”': '“For the invisible things of him from the creation of the world are clearly seen, being understood by the things that are made...”',
         'Romanos 1:20': 'Romans 1:20',
-        'É nesse lugar, cercados pela criação de Deus e pelas pessoas que amamos, que queremos agradecer pela nossa história, fazer nossos votos e começar nossa vida a dois. 🤍': 'In this place, surrounded by God’s creation and the people we love, we want to give thanks for our story, exchange our vows and begin our life together. 🤍',
+        'Foi por isso que escolhemos esse cantinho pra trocar nossos votos e agradecer a Deus, junto com vocês, por tudo o que já vivemos. 🤍': 'Here, with you all beside us, we’ll exchange our vows and thank God for everything we’ve shared so far. 🤍',
         'Abrir no Google Maps': 'Open in Google Maps',
         'Abrir no Waze': 'Open in Waze',
-        '"Estamos contando os dias para celebrar, comer, beber, dançar, cantar e criar memórias incríveis ao lado de vocês."': '“We are counting down the days until we can celebrate, eat, drink, dance, sing and create wonderful memories with you.”',
-        'Copiado com sucesso!': 'Copied successfully!',
+        'Estamos contando os dias pra abraçar cada um de vocês e dançar até o fim da festa. Até abril!': 'Roll on April! We can’t wait to give you all a big hug and dance the night away.',
+        'Copiado com sucesso!': 'Copied!',
         'Recados': 'Messages',
         '10 conto': '10 pounds'
       }));
@@ -3152,9 +3218,9 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         "Pinacoteca Luz no Google Maps": "Pinacoteca Luz on Google Maps",
         "Bourbon Shopping São Paulo no Google Maps": "Bourbon Shopping São Paulo on Google Maps",
         "Playlist do casamento no Spotify": "Wedding playlist on Spotify",
-        'Formulário dos convidados': 'Guest form',
-        'Levi e Nikki no casamento civil': 'Levi and Nikki at their civil wedding',
-        'Levi e Nikki à mesa com Adam e Julie': 'Levi and Nikki at the table with Adam and Julie',
+        'Formulário dos convidados': 'Messages and dietary requirements',
+        'Levi e Nikki no casamento civil': 'Levi and Nikki at their civil ceremony',
+        'Levi e Nikki à mesa com Adam e Julie': 'Levi and Nikki sitting with Adam and Julie',
         'Levi e Nikki juntos no Brasil': 'Levi and Nikki together in Brazil',
         'Levi e Nikki juntos ao pôr do sol': 'Levi and Nikki together at sunset',
         'Navegação Principal': 'Main navigation',
@@ -3162,31 +3228,31 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         'Fechar Menu de Navegação': 'Close navigation menu',
         'Selecionar idioma': 'Select language',
         'Boas-vindas de Levi e Nikki': 'Welcome from Levi and Nikki',
-        'Ilustração de Levi apresentando as informações de contribuição': 'Illustration of Levi presenting the contribution details',
+        'Ilustração de Levi apresentando as informações de contribuição': 'Illustration of Levi pointing to the gift details',
         'Ilustração de Nikki de costas olhando sobre o ombro': 'Illustration of Nikki looking back over her shoulder',
         'Navegação da galeria': 'Gallery navigation',
         'Foto anterior': 'Previous photo',
         'Próxima foto': 'Next photo',
         'Foto ampliada': 'Enlarged photo',
         'Fechar foto': 'Close photo',
-        'Copiar chave Pix': 'Copy Pix key',
         'Fotos do Espaço Nova Carpe Diem': 'Photos of Espaço Nova Carpe Diem',
         'Localização do Espaço Nova Carpe Diem': 'Location of Espaço Nova Carpe Diem',
         'Mapa do Espaço Nova Carpe Diem': 'Map of Espaço Nova Carpe Diem',
+        'Levi e Nikki': 'Levi and Nikki',
         'Levi e Nikki — São Paulo, Brasil': 'Levi and Nikki — São Paulo, Brazil',
-        'Levi com os pais de Nikki torcendo pelo São Paulo': 'Levi with Nikki’s parents supporting São Paulo FC',
-        'Levi e Nikki com amigos durante a conferência na Ilha de Man': 'Levi and Nikki with friends during the conference on the Isle of Man',
-        'Levi e Nikki reunidos com amigos durante a conferência': 'Levi and Nikki with friends during the conference',
+        'Levi com os pais de Nikki torcendo pelo São Paulo': 'Levi and Nikki’s parents cheering on São Paulo FC',
+        'Levi e Nikki com amigos durante a conferência na Ilha de Man': 'Levi and Nikki with friends at the conference on the Isle of Man',
+        'Levi e Nikki reunidos com amigos durante a conferência': 'Levi and Nikki with friends at the conference',
         'Levi e Nikki sentados juntos à beira-mar': 'Levi and Nikki sitting together by the sea',
-        'Levi e Nikki juntos em uma fotografia instantânea': 'Levi and Nikki together in an instant photograph',
+        'Levi e Nikki juntos em uma fotografia instantânea': 'An instant photo of Levi and Nikki',
         'Levi e Nikki juntos durante o Natal': 'Levi and Nikki together at Christmas',
         'Levi e Nikki celebrando o pedido de casamento': 'Levi and Nikki celebrating their engagement',
         'Levi e Nikki juntos em um passeio de barco': 'Levi and Nikki together on a boat trip',
         'Levi e Nikki reunidos com familiares e amigos': 'Levi and Nikki with family and friends',
-        'Nikki em um passeio com amigos': 'Nikki on an outing with friends',
+        'Nikki em um passeio com amigos': 'Nikki on a day out with friends',
         'Levi e Nikki celebrando com um grupo de amigos': 'Levi and Nikki celebrating with a group of friends',
-        'Nikki reunida com amigos em um dia de celebração': 'Nikki with friends on a day of celebration',
-        'Levi e Nikki viajando com pessoas queridas': 'Levi and Nikki travelling with loved ones',
+        'Nikki reunida com amigos em um dia de celebração': 'Nikki celebrating with friends',
+        'Levi e Nikki viajando com pessoas queridas': 'Levi and Nikki on a trip with loved ones',
         'Levi e Nikki passeando pela costa com amigos': 'Levi and Nikki walking along the coast with friends',
         'Levi e Nikki com um amigo durante o pôr do sol': 'Levi and Nikki with a friend at sunset',
         'Levi e Nikki aproveitando a noite com amigos': 'Levi and Nikki enjoying an evening with friends',
@@ -3194,23 +3260,23 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
         'Levi e Nikki sorrindo ao lado de amigos': 'Levi and Nikki smiling with friends',
         'Levi e Nikki reunidos com a família': 'Levi and Nikki with family',
         'Cerimônia ao ar livre entre as árvores do Espaço Nova Carpe Diem': 'Outdoor ceremony among the trees at Espaço Nova Carpe Diem',
-        'Salão aberto do Espaço Nova Carpe Diem com vista para o jardim': 'Open hall at Espaço Nova Carpe Diem overlooking the garden',
-        'Lounge do salão com vista para a cerimônia': 'Venue lounge overlooking the ceremony area',
+        'Salão aberto do Espaço Nova Carpe Diem com vista para o jardim': 'The open-sided hall at Espaço Nova Carpe Diem overlooking the garden',
+        'Lounge do salão com vista para a cerimônia': 'View of the ceremony space from the lounge',
         'Salão de festas decorado para casamento': 'Wedding reception hall',
-        'Mesa de doces e bolo decorada com flores': 'Dessert and wedding cake table decorated with flowers',
-        'Salão preparado para a recepção dos convidados': 'Hall prepared for the wedding reception',
-        'Ampliar: encontro com pessoas queridas': 'Enlarge: gathering with loved ones',
-        'Ampliar: passeio entre amigos': 'Enlarge: outing with friends',
-        'Ampliar: dia especial em grupo': 'Enlarge: special day with friends',
-        'Ampliar: lembrança com amigos': 'Enlarge: memory with friends',
-        'Ampliar: viagem em boa companhia': 'Enlarge: trip in good company',
-        'Ampliar: passeio na costa com amigos': 'Enlarge: coastal outing with friends',
-        'Ampliar: encontro na conferência': 'Enlarge: conference gathering',
-        'Ampliar: pôr do sol em boa companhia': 'Enlarge: sunset in good company',
-        'Ampliar: noite com amigos': 'Enlarge: evening with friends',
-        'Ampliar: encontro com pessoas queridas no Brasil': 'Enlarge: gathering with loved ones in Brazil',
-        'Ampliar: momento com amigos': 'Enlarge: moment with friends',
-        'Ampliar: encontro com a família': 'Enlarge: family gathering'
+        'Mesa de doces e bolo decorada com flores': 'The wedding cake and desserts on a table decorated with flowers',
+        'Salão preparado para a recepção dos convidados': 'The hall set up for the wedding reception',
+        'Ampliar: encontro com pessoas queridas': 'Enlarge photo of family and friends',
+        'Ampliar: passeio entre amigos': 'Enlarge photo of a day out with friends',
+        'Ampliar: dia especial em grupo': 'Enlarge photo of the celebration with friends',
+        'Ampliar: lembrança com amigos': 'Enlarge photo of Nikki celebrating with friends',
+        'Ampliar: viagem em boa companhia': 'Enlarge photo of the trip with loved ones',
+        'Ampliar: passeio na costa com amigos': 'Enlarge photo of the coastal walk with friends',
+        'Ampliar: encontro na conferência': 'Enlarge photo of friends at the conference',
+        'Ampliar: pôr do sol em boa companhia': 'Enlarge photo of Levi and Nikki with a friend at sunset',
+        'Ampliar: noite com amigos': 'Enlarge photo of an evening with friends',
+        'Ampliar: encontro com pessoas queridas no Brasil': 'Enlarge photo of loved ones in Brazil',
+        'Ampliar: momento com amigos': 'Enlarge photo of Levi and Nikki with friends',
+        'Ampliar: encontro com a família': 'Enlarge family photo'
       }));
 
       const textNodes = [];
@@ -3279,10 +3345,16 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       guestEmbed.querySelector('button').addEventListener('click', loadGuestForm);
 
       const uberDownload = document.getElementById('uber-download');
+      const toast = document.getElementById('feedbackToast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimeout;
+      let copyAttempt = 0;
       const applyLanguage = language => {
         currentLanguage = language === 'en' ? 'en' : 'pt';
+        copyAttempt++;
+        clearCopyFeedback();
         document.documentElement.lang = currentLanguage === 'en' ? 'en-GB' : 'pt-BR';
-        document.title = currentLanguage === 'en' ? 'Levi & Nikki — Wedding Website' : 'Site de Casamento — Levi & Nikki';
+        document.title = currentLanguage === 'en' ? 'Levi & Nikki’s wedding' : 'Site de Casamento — Levi & Nikki';
 
         textNodes.forEach(({ node, original }) => {
           const source = original.trim();
@@ -3310,9 +3382,12 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       let languageChangeTimer;
       const changeLanguage = language => {
         const nextLanguage = language === 'en' ? 'en' : 'pt';
-        if (nextLanguage === currentLanguage) return;
-
         window.clearTimeout(languageChangeTimer);
+        if (nextLanguage === currentLanguage) {
+          document.documentElement.classList.remove('is-language-changing');
+          return;
+        }
+
         if (prefersReducedMotion.matches) {
           applyLanguage(nextLanguage);
           return;
@@ -3410,51 +3485,62 @@ table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // 3. Toast Helper
-      const toast = document.getElementById('feedbackToast');
-      const toastMsg = document.getElementById('toastMsg');
-      let toastTimeout;
+      // 3. A confirmação acompanha o último campo copiado.
+      function clearCopyFeedback() {
+        clearTimeout(toastTimeout);
+        document.querySelector('.btn-copy.is-copied')?.classList.remove('is-copied');
+        toast.classList.remove('show');
+      }
 
-      function showToast(message) {
-        if (!toast) return;
+      function showCopyFeedback(message, copiedButton) {
+        copiedButton?.classList.add('is-copied');
+        toast.querySelector('svg').style.display = copiedButton ? '' : 'none';
         toastMsg.textContent = message;
         toast.classList.add('show');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toast.classList.remove('show');
-        }, 3200);
+        toastTimeout = setTimeout(clearCopyFeedback, 2500);
       }
 
-      // 4. Copiar Chave Pix
-      const copyPixBtn = document.getElementById('copyPixBtn');
-      const copyBtnText = document.getElementById('copyBtnText');
-      const pixValue = document.getElementById('pixValue');
+      // 4. Copiar somente o campo escolhido em Presentes.
+      async function copyGiftValue(value) {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(value);
+          return;
+        }
 
-      if (copyPixBtn && pixValue) {
-        copyPixBtn.addEventListener('click', async () => {
-          const key = pixValue.textContent.trim();
+        const previousFocus = document.activeElement;
+        const textArea = document.createElement('textarea');
+        textArea.value = value;
+        textArea.readOnly = true;
+        textArea.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(textArea);
+        try {
+          textArea.select();
+          if (!document.execCommand('copy')) throw new Error('Copy failed');
+        } finally {
+          textArea.remove();
+          previousFocus?.focus({ preventScroll:true });
+        }
+      }
+
+      document.querySelectorAll('#presentes [data-copy-target]').forEach(button => {
+        const field = document.getElementById(button.dataset.copyTarget);
+
+        button.addEventListener('click', async () => {
+          const attempt = ++copyAttempt;
+          clearCopyFeedback();
           try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(key);
-            } else {
-              // Fallback caso clipboard API esteja restrita
-              const textArea = document.createElement('textarea');
-              textArea.value = key;
-              document.body.appendChild(textArea);
-              textArea.select();
-              document.execCommand('copy');
-              document.body.removeChild(textArea);
-            }
-            copyBtnText.textContent = currentLanguage === 'en' ? 'Copied! ✓' : 'Copiado! ✓';
-            showToast(currentLanguage === 'en' ? 'Pix key copied successfully! 💛' : 'Chave Pix copiada com sucesso! 💛');
-            setTimeout(() => {
-              copyBtnText.textContent = currentLanguage === 'en' ? 'Copy' : 'Copiar';
-            }, 2500);
-          } catch (err) {
-            showToast(currentLanguage === 'en' ? 'Could not copy. Please select the key manually.' : 'Erro ao copiar. Selecione manualmente a chave.');
+            await copyGiftValue(field.textContent.trim());
+          } catch {
+            if (attempt !== copyAttempt) return;
+            showCopyFeedback(currentLanguage === 'en'
+              ? 'We couldn’t copy the text. Please select it and try copying it again.'
+              : 'Não foi possível copiar a chave. Selecione o número e tente copiar de novo.');
+            return;
           }
+          if (attempt !== copyAttempt) return;
+          showCopyFeedback(button.dataset.copySuccess, button);
         });
-      }
+      });
 
 
       // 5. Cada bloco entra uma vez. O banner principal já nasce visível.
